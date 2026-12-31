@@ -6,6 +6,15 @@ A home-buildable 360° lidar-SLAM robot vacuum designed from scratch around a **
 
 Mechanical CAD, 31 printable 3MF files, structural FEA cross-checks, thermal network modeling, ESP32-S3 firmware, a full ROS 2 Jazzy package, and a self-contained Python coverage simulator are complete and verified in software. **No physical hardware has been built or floor-tested yet** — eleven printed parts remain intentionally held until purchased components are measured. Full CAD, firmware, and ROS 2 source code reside in a private repository.
 
+## AI as an engineering tool
+
+Nearly all of the hands-on work was done by AI. I used **Claude Code** and **Codex**, and the CAD, FEA and code were all produced through prompting.
+
+- **My role:** deciding what should be done, delegating the tasks and reviewing the work.
+- **Verification:** I run FEA in external programs and have Claude Code and Codex cross-review each other's work.
+
+The project shows how I use AI as an engineering tool to take a multidisciplinary product from a blank sheet to a design that is verified in software.
+
 ## Mechanical packaging & 3D printing
 
 The enclosure packages a Ø 340 × 115 mm body (~4.0 kg estimated mass, 240 mm wheel track, Ø 66 × 18 mm drive wheels) into **31 validated 3MF parts** sized for 256 × 256 mm printers (~53 h estimated print time on a Bambu Lab H2S):
