@@ -160,7 +160,6 @@ const projects = [
     'images/WindTurbineFSI/fig5_yplus.png',
     'images/WindTurbineFSI/fig8_kinetics.png',
     'images/WindTurbineFSI/render9_shell_mesh.png',
-    'images/WindTurbineFSI/fig6_section_cp.png',
     'images/WindTurbineFSI/fig7_fea.png',
     'images/WindTurbineFSI/render1_domain.png',
     'images/WindTurbineFSI/render8_section_pressure_field.png',
@@ -401,7 +400,7 @@ const projects = [
       lightbox.setAttribute('aria-label', 'Project media preview');
       lightbox.hidden = true;
       lightbox.innerHTML = `
-        <button class="project-lightbox-close" type="button" aria-label="Close preview">$\\times$</button>
+        <button class="project-lightbox-close" type="button" aria-label="Close preview">&times;</button>
         <div class="project-lightbox-content"></div>
       `;
 
@@ -453,8 +452,6 @@ const projects = [
         preview.setAttribute('frameborder', '0');
         preview.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
         preview.setAttribute('allowfullscreen', 'true');
-        preview.style.width = '100%';
-        preview.style.height = '100%'; // Ensure it fills the lightbox container
       } else if (isVideo) {
         preview = document.createElement('video');
         preview.src = src;
@@ -705,6 +702,8 @@ function renderContentPage(page){
 function renderDetail(slug){
   const p = projects.find(x => (x.slug || slugify(x.title)) === slug);
   if(!p){ location.hash = '#projects'; return; }
+  updateProjectNav(projects.indexOf(p));
+  window.scrollTo(0, 0);
 
   document.title = `${BASE_TITLE} - ${p.title}`;
   detailTitle.textContent = p.title;
@@ -716,7 +715,23 @@ function renderDetail(slug){
   renderMedia(detailImages, imgs, p.title);
 }
 
+    // Prev/Next follow the order of the `projects` array and wrap around at the ends.
+    // Pages that are not projects (no index) hide the links.
+    function updateProjectNav(index){
+      const nav = document.getElementById('projNav');
+      nav.hidden = index < 0;
+      if (index < 0) return;
+      [['prevProject', -1], ['nextProject', 1]].forEach(([id, step]) => {
+        const p = projects[(index + step + projects.length) % projects.length];
+        const link = document.getElementById(id);
+        link.href = `#/project/${p.slug || slugify(p.title)}`;
+        link.title = p.title;
+      });
+    }
+
     function route(){
+      closeLightbox();
+      updateProjectNav(-1);
       const hash = location.hash || '#projects';
       const m = hash.match(/^#\/project\/([A-Za-z0-9\-_%]+)/);
       if(hash === '#about' || hash === '#/about'){

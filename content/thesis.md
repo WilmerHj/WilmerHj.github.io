@@ -1,3 +1,5 @@
+<p><a class="showcase-cta" href="thesis.html">Open the interactive thesis companion ↗</a></p>
+
 *Link to thesis PDF:* [Guidelines for Resource Efficient Finite Element Analysis of Bolted Joints under Random Vibration Fatigue](http://www.diva-portal.org/smash/record.jsf?pid=diva2:2067092)
 > *A practical engineering model is not the most detailed model available, but the simplest model that still answers the right question with sufficient confidence.*
 
