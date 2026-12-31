@@ -66,17 +66,17 @@ The biggest surprise was the solid model. Locking the contact surfaces for vibra
 
 ## Does it hold in the transverse direction?
 
-I then repeated the check for transverse excitation. Under the NASA spectrum, one longitudinal mode near 1,855 Hz carries 97% of the shear force across the joint. I applied its inertia forces, scaled to three standard deviations, in both directions to the solid with frictional and with locked contact. These meshes have no edge radii.
+I then repeated the check for transverse excitation. Under the NASA spectrum, one longitudinal mode near 1,850 Hz carries 97% of the shear force across the joint. I applied its inertia forces, scaled to three standard deviations, in both directions to the solid with frictional and with locked contact, on all three meshes. These meshes have no edge radii.
 
-| P95 relative to frictional contact | Within 12.2 mm | Within 18 mm |
+| P95 relative to frictional contact, fine mesh | Within 12.2 mm | Within 18 mm |
 |---|---:|---:|
-| Solid with locked contact | 0.79 | 0.80 |
-| Bonded to 13.0 mm | 0.99 | 0.94 |
-| Beam | 0.95 | 0.91 |
-| Bonded to 14.9 mm | 0.83 | 0.81 |
-| Bonded to 7.5 mm | 2.22 | 1.63 |
+| Solid with locked contact | 0.87 | 0.89 |
+| Bonded to 13.0 mm | 1.00 | 0.99 |
+| Beam | 0.97 | 0.97 |
+| Bonded to 14.9 mm | 0.84 | 0.85 |
+| Bonded to 7.5 mm | 2.25 | 1.73 |
 
-The frictional reference and the locked solid use the medium mesh, and the simplified models use the fine mesh. The 13.0 mm bonded area was again closest to frictional contact. Treat the exact ratios with caution: the frictional result within 18 mm changed by 6% between the coarse and medium meshes, above my 5% target, and I did not run it on the fine mesh. The check also covers only one mode and one load cycle.
+The 13.0 mm bonded area was again closest to frictional contact. The locked solid underestimated the stress by 11–13% on the fine mesh, compared with 21–25% on the coarse one, so the size of that gap has not converged. Between the two finest meshes the frictional result changed by 1.4% within 12.2 mm and 5.5% within 18 mm, the latter just above my 5% target. The check covers only one mode and one load cycle.
 
 ## Local refinement at the bolt head
 
@@ -111,6 +111,6 @@ The 14.9 mm radius scored well against the locked solid, but underestimated stre
 
 For screening plate stresses in this joint, I would use the 13.0 mm bonded area. For bolt forces, I would keep a beam or spring connector. For local stress under the bolt head, I would model the fillet explicitly and allow frictional contact during loading.
 
-The solid model reproduced four measured free-free natural frequencies within 0.6%. Local stresses and fatigue life remain simulation estimates. The fine mesh predicted an elastic preload stress of 1,393 MPa at the fillet against a yield strength of 940 MPa, making the fatigue prediction highly sensitive to the assumed mean stress. I would test the radius rule on other joint sizes, and check the transverse result on a finer mesh, before applying it more broadly.
+The solid model reproduced four measured free-free natural frequencies within 0.6%. Local stresses and fatigue life remain simulation estimates. The fine mesh predicted an elastic preload stress of 1,393 MPa at the fillet against a yield strength of 940 MPa, making the fatigue prediction highly sensitive to the assumed mean stress. I would test the radius rule on other joint sizes before applying it more broadly.
 
 </div>
