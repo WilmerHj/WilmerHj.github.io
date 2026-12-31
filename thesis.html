@@ -9,6 +9,7 @@
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
   <style>
     main.wrap { padding-bottom: 80px; }
     .hero { margin-top: 10px; }
@@ -63,6 +64,7 @@
         <a class="tab" href="#joint">Joint stiffness</a>
         <a class="tab" href="#loadshare">Load sharing</a>
         <a class="tab" href="#fatigue">Fatigue</a>
+        <button class="tab theme-toggle" id="themeToggle" type="button" aria-label="Dark mode">🌙</button>
       </nav>
     </div>
   </header>
@@ -674,9 +676,32 @@ function update(){
   chPdf.update('none');
 }
 
+// Chart.js draws on a canvas, so text and grid colours are set on each chart.
+function themeCharts(){
+  const dark=document.documentElement.dataset.theme==='dark';
+  const text=dark?'#cbd0d8':'#666', grid=dark?'#343946':'rgba(0,0,0,0.1)';
+  [chKm,chPhi,chForce,chPsd,chPdf,chLife].forEach(ch=>{
+    const o=ch.config.options;
+    o.plugins.title.color=text;
+    o.plugins.legend=o.plugins.legend||{};
+    o.plugins.legend.labels={color:text};
+    o.scales=o.scales||{};
+    Object.keys(ch.scales).forEach(id=>{
+      const sc=o.scales[id]=o.scales[id]||{};
+      sc.ticks=Object.assign(sc.ticks||{},{color:text});
+      sc.title=Object.assign(sc.title||{},{color:text});
+      sc.grid=Object.assign(sc.grid||{},{color:grid});
+    });
+  });
+  chPhi.data.datasets[3].borderColor=dark?'#e5e7eb':CLR.ink;
+  [chKm,chPhi,chForce,chPsd,chPdf,chLife].forEach(ch=>ch.update('none'));
+}
+
 // ---------------- init ----------------
 buildControls();
 makeCharts();
+themeCharts();
+document.addEventListener('themechange',themeCharts);
 document.getElementById('preset').addEventListener('change',e=>applyPreset(e.target.value));
 document.getElementById('resetBtn').addEventListener('click',()=>{
   document.getElementById('preset').value='M10';
