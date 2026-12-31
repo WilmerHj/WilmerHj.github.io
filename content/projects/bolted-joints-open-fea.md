@@ -2,13 +2,13 @@
 
 In [my master's thesis](#thesis), a bonded joint gave the most conservative plate stresses. When I rebuilt the study in CalculiX, I found that changing just the radius of the bonded area could reverse the result.
 
-For this M10 joint, a **13.3 mm bonded radius** brought plate stress within **1–6%** of a frictional contact simulation in an axial bending check. The bonded model also completed the preload and modal analysis in **94 seconds**, compared with **1,065 seconds** for the solid bolt on the same machine using eight threads.
+For this M10 joint, a **13.0 mm bonded radius** brought plate stress within **1–6%** of a frictional contact simulation in an axial bending check. The bonded model also completed the preload and modal analysis in **94 seconds**, compared with **1,065 seconds** for the solid bolt on the same machine using eight threads.
 
 ## Where does the clamping force go?
 
 The original model tied the plates together in a narrow ring extending to the edge of the bolt head. The contact pressure plot shows why that assumption matters. Under a preload of 38.2 kN, the plates press against each other well beyond the head.
 
-I estimated the contact radius by spreading the load at 30° through the washer and one plate. Starting at the 7.5 mm head radius and passing through 1.6 mm of washer and 8.46 mm of plate gave a radius of 13.3 mm at the interface.
+I estimated the contact radius by spreading the load at 30° through the washer and one plate. Starting at the 7.5 mm head radius and passing through 1.6 mm of washer and 8.46 mm of plate gave a radius of 13.3 mm at the interface. The computed model bonds whole element faces only, so the radius actually tested is 13.0 mm.
 
 *The first figure shows the surfaces coupled to the bolt in orange and the contact pressure between the plates in MPa. The second shows a section through the solid mesh and the von Mises stress after preloading. Grey areas have no stress output.*
 
@@ -47,7 +47,7 @@ I applied the NASA and T43A random vibration spectra in the axial and transverse
 
 Natural frequencies up to 2 kHz changed by at most **0.39%** from G2 to G3, below the 1% target. Plate stress met the 5% target in 15 of 16 comparisons. The exception was the bonded footprint under NASA axial excitation, which changed by **6.3%** despite ending close to the solid result.
 
-The equivalent radius of the contact patch changed from 13.41 to 13.48 to 13.51 mm. I tested the **fixed 13.3 mm radius on the fine mesh only**. Its agreement with the contact solution is encouraging, but its own mesh convergence remains untested. The percentages above measure successive mesh changes. I did not establish a Grid Convergence Index for this series.
+The equivalent radius of the contact patch changed from 13.41 to 13.48 to 13.51 mm. I also ran the **fixed 13.0 mm radius on all three meshes**. From G2 to G3 its plate stress changed by 1.2% under axial excitation and 4.4% under transverse excitation, within the 5% target, although the transverse values did not change monotonically. Predicted life was more sensitive, changing by up to 19%. The percentages above measure successive mesh changes. I did not establish a Grid Convergence Index for this series.
 
 ## Comparing the models at the same bending moment
 
@@ -59,7 +59,7 @@ To isolate the effect of contact, I scaled the first bending mode to a section m
 | Solid with locked contact | 15.3 MPa | 23.2 MPa |
 | Beam or CBUSH | 16.7 MPa | 24.2 MPa |
 | Bonded to 7.5 mm | 37.3 MPa | 35.4 MPa |
-| **Bonded to 13.3 mm** | **18.2 MPa** | **24.6 MPa** |
+| **Bonded to 13.0 mm** | **18.2 MPa** | **24.6 MPa** |
 | Bonded to 14.9 mm | 15.7 MPa | 23.3 MPa |
 
 The biggest surprise was the solid model. Locking the contact surfaces for vibration led to a 21% underestimate in the smaller region. Even with the bolt geometry represented in detail, the way the plates could move against each other mattered. The two solid models also differed in their edge radii, so I cannot attribute the entire gap to contact alone.
@@ -91,11 +91,11 @@ Reducing friction from 0.2 to 0.1 raised the solid model's plate P95 by 5–12% 
 
 *Figure 5. The first two panels compare solver time with scores based on peak and regional results. In the right panel, points left of 1 indicate lower plate stress than the locked solid. Filled markers use a friction coefficient of 0.2 and open markers use 0.1.*
 
-The 14.9 mm radius scored well against the locked solid, but underestimated stress near the hole by 19% in the frictional bending check. That is why I considered the direction of the error alongside the ranking score. The timing comparison covers preload and mode extraction only. The chart uses beam timing for CBUSH and the 13.3 mm timing for the narrow ring.
+The 14.9 mm radius scored well against the locked solid, but underestimated stress near the hole by 19% in the frictional bending check. That is why I considered the direction of the error alongside the ranking score. The timing comparison covers preload and mode extraction only. The chart uses beam timing for CBUSH and the 13.0 mm timing for the narrow ring.
 
 ## Which model would I use?
 
-For screening plate stresses in this joint, I would use the 13.3 mm bonded area. For bolt forces, I would keep a beam or spring connector. For local stress under the bolt head, I would model the fillet explicitly and allow frictional contact during loading.
+For screening plate stresses in this joint, I would use the 13.0 mm bonded area. For bolt forces, I would keep a beam or spring connector. For local stress under the bolt head, I would model the fillet explicitly and allow frictional contact during loading.
 
 The solid model reproduced four measured free-free natural frequencies within 0.6%. Local stresses and fatigue life remain simulation estimates. The fine mesh predicted an elastic preload stress of 1,393 MPa at the fillet against a yield strength of 940 MPa, making the fatigue prediction highly sensitive to the assumed mean stress. I would test the radius rule under transverse loading and on other joint sizes before applying it more broadly.
 
