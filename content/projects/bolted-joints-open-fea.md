@@ -64,6 +64,20 @@ To isolate the effect of contact, I scaled the first bending mode to a section m
 
 The biggest surprise was the solid model. Locking the contact surfaces for vibration led to a 21% underestimate in the smaller region. Even with the bolt geometry represented in detail, the way the plates could move against each other mattered. The two solid models also differed in their edge radii, so I cannot attribute the entire gap to contact alone.
 
+## Does it hold in the transverse direction?
+
+I then repeated the check for transverse excitation. Under the NASA spectrum, one longitudinal mode near 1,855 Hz carries 97% of the shear force across the joint. I applied its inertia forces, scaled to three standard deviations, in both directions to the solid with frictional and with locked contact. These meshes have no edge radii.
+
+| P95 relative to frictional contact | Within 12.2 mm | Within 18 mm |
+|---|---:|---:|
+| Solid with locked contact | 0.79 | 0.80 |
+| Bonded to 13.0 mm | 0.99 | 0.94 |
+| Beam | 0.95 | 0.91 |
+| Bonded to 14.9 mm | 0.83 | 0.81 |
+| Bonded to 7.5 mm | 2.22 | 1.63 |
+
+The frictional reference and the locked solid use the medium mesh, and the simplified models use the fine mesh. The 13.0 mm bonded area was again closest to frictional contact. Treat the exact ratios with caution: the frictional result within 18 mm changed by 6% between the coarse and medium meshes, above my 5% target, and I did not run it on the fine mesh. The check also covers only one mode and one load cycle.
+
 ## Local refinement at the bolt head
 
 I added the 1 mm under-head fillet from the CAD model and assumed 0.3 mm rounding at selected contact edges. I kept the background mesh fixed and refined the fillet and edges locally. From R1 to R3, target edge sizes were 0.12, 0.07 and 0.04 mm. At the fillet I used 0.25, 0.167 and 0.11 mm. The three meshes contained 61,907, 83,469 and 111,735 nodes. The finest had 23,724 hexes and a minimum Jacobian ratio of 0.514.
@@ -97,6 +111,6 @@ The 14.9 mm radius scored well against the locked solid, but underestimated stre
 
 For screening plate stresses in this joint, I would use the 13.0 mm bonded area. For bolt forces, I would keep a beam or spring connector. For local stress under the bolt head, I would model the fillet explicitly and allow frictional contact during loading.
 
-The solid model reproduced four measured free-free natural frequencies within 0.6%. Local stresses and fatigue life remain simulation estimates. The fine mesh predicted an elastic preload stress of 1,393 MPa at the fillet against a yield strength of 940 MPa, making the fatigue prediction highly sensitive to the assumed mean stress. I would test the radius rule under transverse loading and on other joint sizes before applying it more broadly.
+The solid model reproduced four measured free-free natural frequencies within 0.6%. Local stresses and fatigue life remain simulation estimates. The fine mesh predicted an elastic preload stress of 1,393 MPa at the fillet against a yield strength of 940 MPa, making the fatigue prediction highly sensitive to the assumed mean stress. I would test the radius rule on other joint sizes, and check the transverse result on a finer mesh, before applying it more broadly.
 
 </div>
