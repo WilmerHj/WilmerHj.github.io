@@ -154,9 +154,9 @@ Mechanical reported 1.5388 MN. That is only 0.07% above the hand calculation. Wh
 
 I used four checks to judge whether the CFD solution had converged:
 
-* The momentum residuals reached roughly $10^{-6}$, while continuity reached $3.0	imes10^{-5}$.
+* The momentum residuals reached roughly $10^{-6}$, while continuity reached $3.0\times10^{-5}$.
 * The integrated pressure force changed by only **0.025%** during the final 50 iterations.
-* The mass-flow imbalance was $1.09	imes10^{-6}$ kg/s on a total flow of about 886,000 kg/s.
+* The mass-flow imbalance was $1.09\times10^{-6}$ kg/s on a total flow of about 886,000 kg/s.
 * The thrust from the blade surface was compared with a separate momentum balance over the outer boundaries of the fluid domain.
 
 The momentum balance was the most useful check. Integrating the pressure and shear directly over the blade gave **82.09 kN per blade**. The independent control-volume calculation gave **82.52 kN**. The difference was only **0.52%**.
@@ -182,7 +182,7 @@ Thrust is dominated by a large pressure force, so it remained stable despite the
 
 **Transferring the load to Mechanical**
 
-The Fluent pressure field was transferred to a shell model in Mechanical. The simplified composite material had a spanwise Youngs modulus of 175 GPa and transverse moduli of 7.58 GPa. The shell thickness decreased linearly from 100 mm at the root to 5 mm at the tip.
+The Fluent pressure field was transferred to a shell model in Mechanical. The simplified composite material had a spanwise Young's modulus of 175 GPa and transverse moduli of 7.58 GPa. The shell thickness decreased linearly from 100 mm at the root to 5 mm at the tip.
 
 The root was fully fixed with a remote displacement. The same rotational speed was used as in Fluent, and large deflection was enabled to include geometric stiffening from the centrifugal load.
 
@@ -190,7 +190,7 @@ The idealized shell weighed 22.1 tonnes and produced a radial root force of abou
 
 **Checking the transferred load**
 
-I compared expected forces/moments with Mechanicals root reactions:
+I compared expected forces/moments with Mechanical's root reactions:
 
 | Reaction component | Difference from free-body prediction |
 | :----------------- | -----------------------------------: |
@@ -202,15 +202,13 @@ I compared expected forces/moments with Mechanicals root reactions:
 
 Radial force, tangential force and torque agreed well. Axial thrust and flapwise moment did not, roughly one quarter of the aerodynamic load was missing after pressure transfer.
 
-This was not due to missing surface coverage (211.9 m$^2$ vs 214.5 m$^2$, only 1.2% difference). The most likely cause is that standard pressure interpolation smoothed the leading-edge suction peak. Inconsistent shell normals should also be checked.
-
-The most likely explanation is that the standard pressure interpolation smoothed out part of the leading-edge suction peak. Inconsistent shell normals are another possibility that should be checked in Mechanicals imported-load mapping summary.
+This was not due to missing surface coverage (211.9 m$^2$ vs 214.5 m$^2$, only 1.2% difference). The most likely explanation is that the standard pressure interpolation smoothed out part of the leading-edge suction peak. Inconsistent shell normals are another possibility that should be checked in Mechanical's imported-load mapping summary.
 
 **Structural result**
 Mechanical reported a maximum tip displacement of 0.259 m (0.59% of rotor radius).
 
 CFD gives 82.09 kN thrust per blade (verified to within 0.52%). After mapping, Mechanical reports only 62.67 kN axial reaction (76.3% of the load). The flapwise moment shows a similar shortfall (~71% after subtracting the small centrifugal contribution). This means that ~24-25% of the load was lost in transfer. The 0.259 m displacement is therefore an under-loaded result; under full load it would likely be closer to 0.34 m.
-An Euler-Bernoulli beam model predicted 0.211 m under full CFD load. The shell is ~1.7$	imes$ more flexible, which is expected because the thin-walled composite can distort while the beam assumes rigid cross-sections.
+An Euler-Bernoulli beam model predicted 0.211 m under full CFD load. The shell is ~1.7$\times$ more flexible, which is expected because the thin-walled composite can distort while the beam assumes rigid cross-sections.
 
 Two loads act on the blade: the aerodynamics and the centrifugal force from the Rotational Velocity. Centrifugal load is purely radial (z-component = 0):
 

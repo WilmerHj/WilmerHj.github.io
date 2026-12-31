@@ -26,9 +26,9 @@ The PRD splits the bill of materials between an early *prototype* and a cost-red
 | MCU | Arduino Uno | ATMEGA328P-PU |
 | Computer | Raspberry Pi Zero WH | - (replaced by Wi-Fi + MCU) |
 | Connectivity | (via Pi) | ESP8266 Wi-Fi module |
-| Motion | 2$	imes$ DC motors + 1$	imes$ stepper (28BYJ-48 + ULN2003) | same |
+| Motion | 2$\times$ DC motors + 1$\times$ stepper (28BYJ-48 + ULN2003) | same |
 | Sensing | Ultrasonic ranger | Ultrasonic ranger |
-| Power | 3$	imes$ AA + 1$	imes$ 6LR holders | 3$	imes$ AA + 1$	imes$ 6LR holders |
+| Power | 3$\times$ AA + 1$\times$ 6LR holders | 3$\times$ AA + 1$\times$ 6LR holders |
 | PCB | breadboard / wiring | Custom PCB |
 
 **Functional requirements.**
@@ -43,7 +43,7 @@ The PRD splits the bill of materials between an early *prototype* and a cost-red
 * High durability and a low failure rate to support endless play.
 * **Modular design** to allow future upgrades and new characters.
 
-**Companion website.** A web app (a visual copy hosted at *here* and is also shown in one of the videos) lets the user pick the cat's personality and will host a community forum where suggestions can be voted on and rolled into future updates - closing a loop directly back into the product.
+**Companion website.** A web app (a visual copy is shown in one of the videos) lets the user pick the cat's personality and will host a community forum where suggestions can be voted on and rolled into future updates - closing a loop directly back into the product.
 
 **Brand & story.** ShellCats are described in the PRD as having come from a worn-out world to Earth via a "magical spell," carrying protective shells that children can decorate to express each cat's personality.
 
