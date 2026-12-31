@@ -8,7 +8,12 @@ Mechanical CAD, 31 printable 3MF files, structural FEA cross-checks, thermal net
 
 ## AI as an engineering tool
 
-Nearly all of the development was done with the help of AI, across mechanical CAD, structural and thermal analysis, firmware, ROS 2 software and simulation. The project shows that I can use AI as a practical tool to take a multidisciplinary product from a blank sheet to a design that is verified in software.
+Nearly all of the hands-on work was done by AI. I used **Claude Code** and **Codex**, and the CAD, FEA and code were all produced through prompting.
+
+- **My role:** deciding what should be done, delegating the tasks and reviewing the work.
+- **Verification:** I run FEA in external programs and have Claude Code and Codex cross-review each other's work.
+
+The project shows how I use AI as an engineering tool to take a multidisciplinary product from a blank sheet to a design that is verified in software.
 
 ## Mechanical packaging & 3D printing
 
