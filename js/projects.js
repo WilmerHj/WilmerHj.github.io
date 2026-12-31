@@ -22,7 +22,8 @@ const projects = [
       'CAD & 3D Printing (PETG V-0)',
       'CalculiX FEA',
       'Thermal & Power Design',
-      'Python Simulation'
+      'Python Simulation',
+      'AI-Assisted Engineering'
     ],
     images: [
       'robot-vacuum/assets/renders/hero-studio.png',
