@@ -18,7 +18,10 @@ const projects = [
     stack: ['CalculiX', 'Python', 'Contact Mechanics', 'Random Vibration', 'Fatigue'],
     images: [
       'images/BoltedJoints/contact.png',
-      'images/BoltedJoints/solid.png'
+      'images/BoltedJoints/solid.png',
+      'images/BoltedJoints/convergence.png',
+      'images/BoltedJoints/fillet.png',
+      'images/BoltedJoints/tradeoffs.png'
     ],
     contentFile: 'content/projects/bolted-joints-open-fea.md'
   },

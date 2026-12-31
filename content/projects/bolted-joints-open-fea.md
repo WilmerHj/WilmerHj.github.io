@@ -1,3 +1,5 @@
+<div class="bolt-study">
+
 In [my master's thesis](#thesis), a bonded joint gave the most conservative plate stresses. When I rebuilt the study in CalculiX, I found that changing just the radius of the bonded area could reverse the result.
 
 For this M10 joint, a **13.3 mm bonded radius** brought plate stress within **1–6%** of a frictional contact simulation in an axial bending check. The bonded model also completed the preload and modal analysis in **94 seconds**, compared with **1,065 seconds** for the solid bolt on the same machine using eight threads.
@@ -10,9 +12,44 @@ I estimated the contact radius by spreading the load at 30° through the washer 
 
 *The first figure shows the surfaces coupled to the bolt in orange and the contact pressure between the plates in MPa. The second shows a section through the solid mesh and the von Mises stress after preloading. Grey areas have no stress output.*
 
+## Model setup and mesh quality
+
+I used CalculiX 2.23 to model half the joint by symmetry, fixing one end of the lower plate and leaving the upper plate free. I tied the bolt to the nut without modelling individual threads. After preloading, I locked the faces carrying contact pressure for the modal analysis and left open faces free. Symmetry excludes lateral and torsional modes.
+
+I swept quadratic quadrilaterals into **20-node hexahedra (C3D20)**. The beam, CBUSH and bonded variants share the same underlying plate, washer and nut mesh. The counts below cover the meshed bodies, excluding auxiliary connector and constraint entities.
+
+| Mesh | Nodes | Hexes | Min J ratio |
+|---|---:|---:|---:|
+| Solid G1 | 34,529 | 6,864 | 0.522 |
+| Solid G2 | 47,076 | 9,616 | 0.560 |
+| Solid G3 | 90,478 | 19,344 | 0.560 |
+| Simplified G1 | 26,454 | 5,200 | 0.660 |
+| Simplified G2 | 33,888 | 6,816 | 0.669 |
+| Simplified G3 | 65,218 | 13,792 | 0.682 |
+
+For each element I divided the smallest Jacobian determinant by the largest across 27 Gauss points. The table reports the lowest ratio in each mesh. All sampled determinants were positive. This check detects distortion, while the refinement study tests how much the results change.
+
+## Did the plate stresses converge?
+
+I applied the NASA and T43A random vibration spectra in the axial and transverse directions with 1% modal damping and a friction coefficient of 0.2. I tracked the volume-weighted 95th percentile (P95) of RMS von Mises stress within 18 mm of the bolt axis. I excluded a 1.5 mm band around the outer washer and nut edges and, beyond a radius of 12 mm, around the plate interface.
+
+*Figure 3 shows the evaluation region in blue, the fine-mesh comparison across four load cases and the NASA refinement curves. The green curve uses the contact footprint from the preloaded solid.*
+
+| Plate P95 (MPa) | G1 | G2 | G3 |
+|---|---:|---:|---:|
+| Solid, NASA axial | 6.603 | 6.669 | 6.840 |
+| Solid, NASA transverse | 1.085 | 1.172 | 1.215 |
+| Solid, T43A axial | 8.117 | 8.501 | 8.764 |
+| Solid, T43A transverse | 0.385 | 0.420 | 0.434 |
+| Bonded footprint, NASA axial | 6.452 | 6.514 | 6.925 |
+
+Natural frequencies up to 2 kHz changed by at most **0.39%** from G2 to G3, below the 1% target. Plate stress met the 5% target in 15 of 16 comparisons. The exception was the bonded footprint under NASA axial excitation, which changed by **6.3%** despite ending close to the solid result.
+
+The equivalent radius of the contact patch changed from 13.41 to 13.48 to 13.51 mm. I tested the **fixed 13.3 mm radius on the fine mesh only**. Its agreement with the contact solution is encouraging, but its own mesh convergence remains untested. The percentages above measure successive mesh changes. I did not establish a Grid Convergence Index for this series.
+
 ## Comparing the models at the same bending moment
 
-I compared a solid bolt, a beam, a CBUSH spring connector and three bonded areas. For the axial vibration check, I scaled the first bending mode to the same section moment as a static frictional contact simulation. I used the volume-weighted 95th percentile of von Mises stress in the plates, excluding contact edges where peak values changed with mesh refinement.
+To isolate the effect of contact, I scaled the first bending mode to a section moment of 8.151 N·m in the half-model, corresponding to three standard deviations of its axial response. I then applied the moment in both directions in a static simulation with frictional contact. The table compares **stress amplitudes** using the same P95 convention as above. These values describe one bending check, separate from the broadband RMS results.
 
 | Model | Within 12.2 mm of the bolt axis | Within 18 mm |
 |---|---:|---:|
@@ -25,8 +62,35 @@ I compared a solid bolt, a beam, a CBUSH spring connector and three bonded areas
 
 The biggest surprise was the solid model. Locking the contact surfaces for vibration led to a 21% underestimate in the smaller region. Even with the bolt geometry represented in detail, the way the plates could move against each other mattered. The two solid models also differed in their edge radii, so I cannot attribute the entire gap to contact alone.
 
+## Local refinement at the bolt head
+
+I added the 1 mm under-head fillet from the CAD model and assumed 0.3 mm rounding at selected contact edges. I kept the background mesh fixed and refined the fillet and edges locally. From R1 to R3, target edge sizes were 0.12, 0.07 and 0.04 mm. At the fillet I used 0.25, 0.167 and 0.11 mm. The three meshes contained 61,907, 83,469 and 111,735 nodes. The finest had 23,724 hexes and a minimum Jacobian ratio of 0.514.
+
+*Figure 4 shows the local mesh above the peak stresses across the three meshes for preload, frictional contact and locked contact. The separate diamonds show a sensitivity check with 0.6 mm edge radii.*
+
+| Peak amplitude (MPa) | R1 | R2 | R3 |
+|---|---:|---:|---:|
+| Fillet, frictional | 31.8 | 32.8 | 32.0 |
+| Fillet, locked | 103 | 147 | 39 |
+| Inner washer edge, frictional | 35.9 | 56.7 | 67.5 |
+| Hole by nut, frictional | 39.5 | 53.2 | 62.6 |
+
+The fillet amplitude met the 5% refinement target with frictional contact. Locking the faces produced an oscillating peak. The inner washer edge and hole still changed by roughly 19% and 18%, so I left both unresolved. The plate interface received no local refinement and cannot be assessed from this series.
+
+As independent checks, the fine model recovered 38,163 N of the prescribed 38,164 N preload. Plate bending stress 20 mm from the bolt axis stayed within 8% of the hand calculation in both loading directions.
+
+## Friction, fatigue and computation time
+
+*Figure 5 compares solver time with two ranking scores. The right panel shows plate stress relative to the locked solid for each load case. Filled markers use a friction coefficient of 0.2 and open markers use 0.1.*
+
+Reducing friction from 0.2 to 0.1 raised the solid model's plate P95 by 5–12% and shortened the predicted life at the 95th percentile of damage by 17–37%. I used Dirlik cycle counting with a Goodman mean-stress correction. The sensitivity to friction was often larger than the difference between the beam and bonded models.
+
+The 14.9 mm radius scored well against the locked solid, but underestimated stress near the hole by 19% in the frictional bending check. That is why I considered the direction of the error alongside the ranking score. The timing comparison covers preload and mode extraction only. The chart uses beam timing for CBUSH and the 13.3 mm timing for the narrow ring.
+
 ## Which model would I use?
 
 For screening plate stresses in this joint, I would use the 13.3 mm bonded area. For bolt forces, I would keep a beam or spring connector. For local stress under the bolt head, I would model the fillet explicitly and allow frictional contact during loading.
 
-The solid model reproduced four measured free-free natural frequencies within 0.6%. Local stresses and fatigue life remain simulation estimates. The elastic preload stress at the fillet exceeded yield, making the fatigue prediction highly sensitive to the assumed mean stress. I would test the radius rule under transverse loading and on other joint sizes before applying it more broadly.
+The solid model reproduced four measured free-free natural frequencies within 0.6%. Local stresses and fatigue life remain simulation estimates. The fine mesh predicted an elastic preload stress of 1,393 MPa at the fillet against a yield strength of 940 MPa, making the fatigue prediction highly sensitive to the assumed mean stress. I would test the radius rule under transverse loading and on other joint sizes before applying it more broadly.
+
+</div>
