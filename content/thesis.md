@@ -1,3 +1,7 @@
+<div class="notice" role="note">
+<p><strong>Update: the results below were later recalculated.</strong> The original analysis had errors, among them: the static stress exported for the mean-stress correction was a mode shape, not the preload stress, and the bonded contact ring was too narrow. In the rebuilt study, a bonded pressure-cone area (13.0 mm radius) came closest to frictional contact in plate stress, so conclusions below about which bolt model to use may no longer hold. The thesis text is left as published. <a href="#/project/bolted-joints-open-fea">See the recalculated study →</a></p>
+</div>
+
 <p><a class="showcase-cta" href="thesis.html">Open the interactive thesis companion ↗</a></p>
 
 *Link to thesis PDF:* [Guidelines for Resource Efficient Finite Element Analysis of Bolted Joints under Random Vibration Fatigue](http://www.diva-portal.org/smash/record.jsf?pid=diva2:2067092)
