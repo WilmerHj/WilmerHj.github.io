@@ -364,3 +364,20 @@ body.lightbox-open {
     max-height: 82vh;
   }
 }
+.bolt-study table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.8rem, 1.4vw, 0.94rem);
+  font-variant-numeric: tabular-nums;
+}
+.bolt-study :is(th, td) {
+  padding: 0.45em 0.25em;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.bolt-study :is(th, td):first-child {
+  text-align: left;
+}
+.bolt-study th {
+  background: #edf3fa;
+}
