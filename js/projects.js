@@ -612,6 +612,13 @@ const projects = [
     const detailImages = document.getElementById('detailImages');
     const BASE_TITLE = 'Wilmer Hjulström';
 
+// Only ~~double~~ tildes strike through. A single ~ means "approximately" in the
+// project texts, and marked would otherwise pair two of them into strikethrough.
+marked.use({ tokenizer: { del(src) {
+  if (/^~(?!~)/.test(src)) return { type: 'text', raw: '~', text: '~' };
+  return false; // fall back to the default handling
+} } });
+
 // Render markdown to HTML while protecting TeX math from the markdown parser.
 // Without this, markdown eats backslashes before punctuation (e.g. \, -> ,)
 // and may mangle _ or * inside math. Math spans are swapped for placeholders,
