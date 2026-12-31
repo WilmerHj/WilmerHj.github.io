@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lidar Robot Vacuum — Custom ROS 2 &amp; ESP32-S3 Design</title>
+  <meta name="description" content="Interactive showcase of a custom-built robot vacuum featuring 360° lidar-SLAM (STL-19P), Raspberry Pi 5, ESP32-S3 safety core, UL 94 V-0 3D-printed chassis, and live WebGL 3D model.">
+  <meta name="theme-color" content="#11100F">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14.2' fill='%23191816' stroke='%23F3EFE8' stroke-width='1.5'/%3E%3Cpath d='M11 2.8v26.4M21 2.8v26.4' stroke='%238C8478' stroke-width='1'/%3E%3Ccircle cx='16' cy='11.2' r='4.6' fill='%23E0673F'/%3E%3Ccircle cx='16' cy='21.5' r='1.7' fill='%23E0673F'/%3E%3C/svg%3E">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('robot-theme') || 'dark'; }
+    catch (_) { document.documentElement.dataset.theme = 'dark'; }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#overview" class="sr-only">Skip to content</a>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#overview" aria-label="Robot Vacuum — top">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14.2" fill="var(--bg-elevated)" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M11 2.8v26.4M21 2.8v26.4" stroke="var(--line-strong)" stroke-width="1"/>
+          <circle cx="16" cy="11.2" r="4.6" fill="var(--accent)"/>
+          <circle cx="16" cy="21.5" r="1.7" fill="var(--accent)"/>
+        </svg>
+        <span>Robot Vacuum</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#design">Design</a></li>
+          <li><a href="#model-3d">3D Model</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#safety">Safety</a></li>
+          <li><a href="#simulation">Simulation</a></li>
+          <li><a href="#specifications">Specs</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Toggle theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a class="nav-github" href="../#/project/lidar-robot-vacuum" aria-label="Back to portfolio write-up">
+          <span>← Portfolio</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M2 4.5h14M2 9h14M2 13.5h14"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <ul>
+        <li><a href="#design">01 · Design &amp; Materials</a></li>
+        <li><a href="#model-3d">02 · Interactive 3D Model</a></li>
+        <li><a href="#features">03 · Features &amp; Cleaning System</a></li>
+        <li><a href="#architecture">04 · Electronics &amp; Architecture</a></li>
+        <li><a href="#safety">05 · Safety &amp; Review</a></li>
+        <li><a href="#simulation">06 · Lidar-SLAM Simulation</a></li>
+        <li><a href="#specifications">07 · Specs &amp; 3D Printing</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="overview">
+      <div class="container">
+        <p class="hero-eyebrow">Custom Design · 360° Lidar-SLAM · ROS 2 Jazzy · ESP32-S3</p>
+
+        <div class="hero-head">
+          <h1>A robot vacuum, designed from the ground up.</h1>
+          <div class="hero-copy">
+            <p>A home-buildable robot vacuum with a flame-retardant PETG V-0 3D-printed chassis, split architecture pairing a Raspberry Pi 5 with a deterministic ESP32-S3 safety core, 360° lidar mapping, and complete structural, thermal, and software engineering documentation.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#model-3d">Explore 3D model</a>
+              <a class="btn btn-secondary" href="#simulation">Watch live simulation</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-specs" aria-label="Key specifications">
+          <div class="hero-spec-item">
+            <span class="hero-spec-val">Ø 340 mm</span>
+            <span class="hero-spec-lbl">Outer diameter</span>
+          </div>
+          <div class="hero-spec-item">
+            <span class="hero-spec-val">115 mm</span>
+            <span class="hero-spec-lbl">Height incl. turret cap</span>
+          </div>
+          <div class="hero-spec-item">
+            <span class="hero-spec-val">~4.0 kg</span>
+            <span class="hero-spec-lbl">Estimated weight</span>
+          </div>
+          <div class="hero-spec-item">
+            <span class="hero-spec-val">100 Hz</span>
+            <span class="hero-spec-lbl">ESP32 safety loop</span>
+          </div>
+          <div class="hero-spec-item">
+            <span class="hero-spec-val">31 parts</span>
+            <span class="hero-spec-lbl">3MF for 256 × 256 mm</span>
+          </div>
+        </div>
+
+        <figure class="media-frame">
+          <button class="media-frame-btn" type="button" data-lightbox data-src="assets/renders/hero-studio.png" data-caption="Three-quarter studio render referenced directly from the CAD assembly: warm-white top deck with twin grooves, terracotta turret cap over the STL-19P lidar, recessed front camera mount, and sand-colored bumper.">
+            <img src="assets/renders/hero-studio.png" alt="Studio render of the robot vacuum in warm white, sand, and terracotta on a limestone slab" width="1344" height="756">
+            <span class="media-zoom-hint">Enlarge ↗</span>
+          </button>
+          <figcaption class="media-caption">
+            <span>Concept render generated from the CAD model — matte PETG and PETG V-0 in warm white, sand, and terracotta.</span>
+            <span class="media-caption-tag">Visualization · CAD reference</span>
+          </figcaption>
+        </figure>
+
+        <div class="status-note" role="note">
+          <strong>Project status:</strong>
+          <span>Mechanical CAD, 31 printable 3MF files, a 6-stage BOM, ESP32-S3 firmware, and the ROS 2 package <code>vacuum_robot</code> are complete and tested in simulation and automated host checks. Eleven parts are intentionally held pending measurements of purchased components — no physical hardware has been built or floor-tested yet, and safety stops plus charging must be bench-verified before the first floor run.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 01: Design & Materials ===== -->
+    <section class="section" id="design">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="chapter-label">01 · Design &amp; Materials</span>
+            <h2>Printable at home, without looking like a prototype.</h2>
+          </div>
+          <p class="section-lead">The chassis is segmented to fit on a standard 256 × 256 mm 3D printer. Every plastic part carries an explicit material class and service role — the top lid unbolts from above, and the battery and electronics sit inside UL 94 V-0 enclosures.</p>
+        </div>
+
+        <figure class="media-frame reveal">
+          <button class="media-frame-btn" type="button" data-lightbox data-src="assets/renders/living-room.png" data-caption="Living-room render: low 115 mm profile, quiet rubber tires, and rounded bumper tailored for herringbone parquet and low-pile wool rugs.">
+            <img src="assets/renders/living-room.png" alt="Robot vacuum cleaning a Scandinavian living room with herringbone parquet and a wool rug" loading="lazy" width="1344" height="756">
+            <span class="media-zoom-hint">Enlarge ↗</span>
+          </button>
+          <figcaption class="media-caption">
+            <span>Low 115 mm total height with a compact STL-19P lidar and smooth Nav2 navigation around chair legs and rugs.</span>
+            <span class="media-caption-tag">Environment render</span>
+          </figcaption>
+        </figure>
+
+        <div class="design-grid reveal">
+          <figure class="media-frame">
+            <button class="media-frame-btn" type="button" data-lightbox data-src="assets/renders/underside-studio.png" data-caption="Underside: angled Eufy 11S main brush in a terracotta guard, three-arm side brush, twin drive wheels protected by load-bearing skid shoes, front caster, rear glide pad, and clear acrylic cliff-sensor windows.">
+              <img src="assets/renders/underside-studio.png" alt="Underside of the robot vacuum showing main brush, side brush, drive wheels, and skid shoes" loading="lazy" width="1152" height="864">
+              <span class="media-zoom-hint">Enlarge ↗</span>
+            </button>
+            <figcaption class="media-caption">
+              <span>Angled brush module, protective skid shoes next to each drive wheel, and flush acrylic cliff-sensor windows.</span>
+              <span class="media-caption-tag">Underside</span>
+            </figcaption>
+          </figure>
+
+          <figure class="media-frame">
+            <button class="media-frame-btn" type="button" data-lightbox data-src="assets/renders/lidar-detail.png" data-caption="Close-up of the lidar turret (three pillars, 6 mm thick cap at 100% infill), start button, twin triple grooves on the deck, and camera holder recessed 0.8 mm behind the front face.">
+              <img src="assets/renders/lidar-detail.png" alt="Close-up of the turret cap over the STL-19P lidar, start button, and recessed front camera" loading="lazy" width="1152" height="864">
+              <span class="media-zoom-hint">Enlarge ↗</span>
+            </button>
+            <figcaption class="media-caption">
+              <span>Turret cap with 2.2 mm clearance above the lidar and a front camera recess prepared for Camera Module 3 Wide.</span>
+              <span class="media-caption-tag">Detail view</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="design-narrative reveal">
+          <div>
+            <h3>Serviceable mechanics &amp; embedded magnets</h3>
+            <p>All routine service points are reachable without flipping the robot upside down. Unbolting the top service hatch (<code>lid.3mf</code>) exposes the PTC fuse board, XT30 battery disconnect, main power switch, and the separate front sensor board. The 4-pin XLR charge jack mounts on a replaceable plate (<code>charge_plate.3mf</code>) in the left shell wing, sized for a future USB-C charging upgrade.</p>
+            <p>The dustbin slides straight out the rear and latches on four embedded N42 neodymium magnets (10 × 3 mm, ~6–7 N per pair). Magnet pockets use 50° sloped roofs and scheduled print pauses at 50.2 mm and 45.6 mm so no support material lands inside the cavity. The camera mount is recessed by 3 mm so the lens stays 0.8 mm clear of flat walls on impact.</p>
+          </div>
+
+          <div class="filament-swatches" aria-label="Filament palette">
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#8E8577;"></span>
+              <div>
+                <span class="swatch-title">PETG V-0, taupe gray</span>
+                <span class="swatch-meta">UL 94 V-0 · ~750 g</span>
+                <span class="swatch-desc">Structural parts surrounding battery, electronics, motor mounts, air hood, and skid shoes.</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#EFECE4;"></span>
+              <div>
+                <span class="swatch-title">PETG V-0, warm white</span>
+                <span class="swatch-meta">UL 94 V-0 · ~788 g</span>
+                <span class="swatch-desc">Shell wings around the charge port and top service lid over the power and controller boards.</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#D9623B;"></span>
+              <div>
+                <span class="swatch-title">PETG, terracotta</span>
+                <span class="swatch-meta">Standard PETG · ~173 g</span>
+                <span class="swatch-desc">Dustbin, brush guard, 100%-infill turret cap, and recessed camera holder.</span>
+              </div>
+            </div>
+            <div class="swatch">
+              <span class="swatch-chip" style="background:#D3C7B3;"></span>
+              <div>
+                <span class="swatch-title">PETG, sand &amp; warm white / taupe</span>
+                <span class="swatch-meta">Standard PETG · ~476 g</span>
+                <span class="swatch-desc">Split bumper halves, belt cover, bin lid, 100%-infill lidar deck, and 6-wall rear chassis.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02: Interactive 3D CAD Viewer (Dark) ===== -->
+    <section class="section band-dark" id="model-3d">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="chapter-label">02 · Interactive 3D Model</span>
+            <h2>Inspect the full CAD assembly.</h2>
+          </div>
+          <p class="section-lead">Zero external libraries — rendered directly in WebGL. Orbit freely, jump between camera presets, or drag the exploded-view slider to lift the turret cap, top deck, shell wings, bumper, and dustbin straight from the exported CAD geometry.</p>
+        </div>
+
+        <div class="viewer-shell reveal">
+          <div class="viewer-toolbar">
+            <div class="control-group" role="group" aria-label="Camera views">
+              <button class="ctl-btn is-active" id="cam-iso" type="button">Isometric</button>
+              <button class="ctl-btn" id="cam-front" type="button">Front</button>
+              <button class="ctl-btn" id="cam-bottom" type="button">Bottom</button>
+              <button class="ctl-btn" id="cam-top" type="button">Top</button>
+              <button class="ctl-btn" id="cam-rear" type="button">Rear</button>
+            </div>
+            <div class="control-group" role="group" aria-label="View controls">
+              <button class="ctl-btn" id="btn-open-shell" type="button">Lift shell</button>
+              <button class="ctl-btn" id="btn-autorotate" type="button">Auto-rotate</button>
+              <button class="ctl-btn" id="btn-reset-view" type="button">Reset view</button>
+            </div>
+          </div>
+
+          <div class="viewer-stage">
+            <canvas id="viewer-canvas" aria-label="Interactive 3D model of the robot vacuum"></canvas>
+
+            <div class="viewer-hud-tl">
+              <span class="viewer-hud-title">WebGL · Real CAD Geometry</span>
+              <span class="viewer-hud-stats" id="viewer-stats">Loading mesh…</span>
+            </div>
+
+            <div class="viewer-zoom-controls">
+              <button class="zoom-btn" id="viewer-zoom-in" type="button" aria-label="Zoom in">+</button>
+              <button class="zoom-btn" id="viewer-zoom-out" type="button" aria-label="Zoom out">−</button>
+            </div>
+
+            <span class="viewer-hint">Drag to orbit · Shift + scroll or +/− to zoom</span>
+
+            <div class="viewer-loading" id="viewer-loading">
+              <span>Loading CAD model…</span>
+            </div>
+          </div>
+
+          <div class="viewer-bottom-bar">
+            <div class="explode-control">
+              <label for="explode-slider">Exploded view</label>
+              <input class="range-input" id="explode-slider" type="range" min="0" max="100" value="0">
+              <output class="explode-val" id="explode-val" for="explode-slider">0%</output>
+            </div>
+            <span class="mono" style="font-size:0.75rem;color:var(--dark-subtle);">Grouped parts: turret cap · lidar · deck · shell wings · bumper · dustbin</span>
+          </div>
+        </div>
+
+        <div class="subsystem-legend reveal" aria-label="Internal subsystems">
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#D9623B;"></span>
+            <div>
+              <span class="legend-name">Turret cap &amp; STL-19P</span>
+              <span class="legend-sub">Ø 54 mm · 12 m range</span>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#2F8F4E;"></span>
+            <div>
+              <span class="legend-name">Raspberry Pi 5, 8 GB</span>
+              <span class="legend-sub">ROS 2 Jazzy · Active Cooler</span>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#3FA35B;"></span>
+            <div>
+              <span class="legend-name">ESP32-S3 control board</span>
+              <span class="legend-sub">56 × 85 mm · MCP23017 ×2</span>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#2C6FA8;"></span>
+            <div>
+              <span class="legend-name">4S2P Li-ion battery</span>
+              <span class="legend-sub">14.8 V · ~5 Ah · XT30</span>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#4A4D50;"></span>
+            <div>
+              <span class="legend-name">Radial blower</span>
+              <span class="legend-sub">BLDC 4S (&gt; 739 Pa @ 10 l/s)</span>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#B9BCC0;"></span>
+            <div>
+              <span class="legend-name">GT2 brush module</span>
+              <span class="legend-sub">GA25-370 · ~400 rpm</span>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#8A7A63;"></span>
+            <div>
+              <span class="legend-name">Noctua NF-A4x20</span>
+              <span class="legend-sub">40 mm chassis fan · 5 V</span>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#F4F4F0;"></span>
+            <div>
+              <span class="legend-name">Magnetic dustbin</span>
+              <span class="legend-sub">HEPA 70 × 46 mm · 4–7 l/s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03: Features & Cleaning Modes ===== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="chapter-label">03 · Features &amp; Cleaning System</span>
+            <h2>A complete system from floor nozzle to SLAM.</h2>
+          </div>
+          <p class="section-lead">Mechanics, cooling, sensing, and software are designed together — modular enough to tune, service, and upgrade one subsystem at a time without custom PCBs.</p>
+        </div>
+
+        <figure class="media-frame reveal">
+          <button class="media-frame-btn" type="button" data-lightbox data-src="assets/renders/cutaway-internals.png" data-caption="Exploded cutaway of the internals: Raspberry Pi 5 and 40 mm Noctua fan on one wing, central 4S2P battery with XT30, ESP32-S3 control board and motor drivers on the opposite wing, 25 mm cooling fan on the brush motor, plus radial blower, HEPA filter, and slide-out dustbin at the rear.">
+            <img src="assets/renders/cutaway-internals.png" alt="Exploded view showing the internal layout with Raspberry Pi 5, ESP32-S3, battery, fans, and HEPA filter" loading="lazy" width="1344" height="756">
+            <span class="media-zoom-hint">Enlarge ↗</span>
+          </button>
+          <figcaption class="media-caption">
+            <span>Compact dual-wing layout: power and control boards, Pi 5, 4S2P battery, twin cooling fans, and straight airflow out through the HEPA filter.</span>
+            <span class="media-caption-tag">Cutaway render</span>
+          </figcaption>
+        </figure>
+
+        <div class="feature-grid reveal">
+          <article class="feature-cell">
+            <span class="feature-num">01 / NAVIGATION</span>
+            <h3>360° Lidar-SLAM &amp; Nav2</h3>
+            <p>The LDROBOT STL-19P (D500) measures up to 12 m (8 m on dark surfaces at 4% reflectance). A <code>scan_filter</code> node masks the three turret pillars (±13.5° at −60°, +60°, and 180°). <code>ekf_filter_node</code> fuses wheel odometry with BNO085 yaw for <code>slam_toolbox</code> and Nav2.</p>
+            <div class="feature-spec">12 m · /scan · .posegraph localization</div>
+          </article>
+
+          <article class="feature-cell">
+            <span class="feature-num">02 / CLEANING</span>
+            <h3>Brushless blower &amp; GT2 brush</h3>
+            <p>Spec targets a 4-wire 4S BLDC blower (continuous 16.8 V, &gt; 739 Pa at 10 l/s; final part pending datasheet and bench test) with PWM speed control, voltage compensation, optional FG closed-loop control, and FG stall cutoff (<code>kStallFan</code>). Upgrading to a 70 × 46 × 7 mm HEPA cassette quadrupled filter area after review.</p>
+            <div class="feature-spec">Eufy 11S ~162 mm · 16/20 GT2 · ~400 rpm</div>
+          </article>
+
+          <article class="feature-cell">
+            <span class="feature-num">03 / PLANNING</span>
+            <h3>Adaptive lanes &amp; local web UI</h3>
+            <p>Coverage drives straight lanes spaced 15 cm apart, follows walls, resumes interrupted runs, and returns home at 13.8 V. The local <code>web_ui</code> on port <code>:8080</code> supports zones, rooms, sequential room queues, weekly schedules, run history, calibration/pre-flight views, optional camera feed (<code>/api/camera.jpg</code>), and teleop; remote control requires <code>web_token</code>.</p>
+            <div class="feature-spec">Port 8080 · zones.json · history.jsonl</div>
+          </article>
+
+          <article class="feature-cell">
+            <span class="feature-num">04 / COOLING &amp; ACOUSTICS</span>
+            <h3>Dual cooling fans &amp; 25 kHz PWM</h3>
+            <p>A 40 mm Noctua NF-A4x20 5 V PWM drops modeled Pi 5 temperature from ~77 °C to ~54 °C during sustained runs, while a dedicated 25 mm fan cools the brush motor through a printed air hood. Motor PWM runs at 25 kHz (above audible range) with soft ramping and BNO085 resonance-sweep support.</p>
+            <div class="feature-spec">25 kHz LEDC · 1.6 l/s intake · skip bands</div>
+          </article>
+
+          <article class="feature-cell">
+            <span class="feature-num">05 / EXPANSION</span>
+            <h3>Pre-wired sensor platform</h3>
+            <p>A dedicated 56 × 30 mm sensor board carrying a second MCP23017 expander (<code>0x21</code>) provides JST-XH headers for rear cliff sensors, front-center cliff sensor (<code>GPA3</code>), VL53L4CD wall follower, dustbin microswitch (KW12), and brush tachometer (DRV5023). INA260 current (<code>0x40</code>) and MPRLS pressure (<code>0x18</code>) connect straight to the Pi; the left wing reserves space for USB-C PD (IP2369).</p>
+            <div class="feature-spec">I2C-isolated · blanking plates fitted</div>
+          </article>
+
+          <article class="feature-cell">
+            <span class="feature-num">06 / TOOLING</span>
+            <h3>A/B UART-OTA &amp; bench harness</h3>
+            <p>The ESP32-S3 partitions flash into dual 4 MB slots (<code>ota_0</code>/<code>ota_1</code>) with automatic rollback. Updates push from the Pi over the existing UART link via <code>flash_esp32_ota.py</code> — gated behind a 3 s hold on the physical start button. <code>bench_tool.py</code> supports CSV logging and resonance sweeps without ROS 2.</p>
+            <div class="feature-spec">ESP-IDF 5.5 · CMake/CTest · Gazebo Harmonic</div>
+          </article>
+        </div>
+
+        <!-- Interactive Cleaning Modes -->
+        <div class="modes-panel reveal" aria-label="Cleaning modes">
+          <div class="modes-head">
+            <div>
+              <h3>Cleaning modes in <code>robot.yaml</code></h3>
+              <p id="mode-desc">Daily default mode from robot.yaml. Balanced suction that automatically steps up to 100% on carpet.</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Select cleaning mode">
+              <button class="seg-btn" id="mode-quiet" type="button" aria-pressed="false">Quiet</button>
+              <button class="seg-btn is-active" id="mode-standard" type="button" aria-pressed="true">Standard</button>
+              <button class="seg-btn" id="mode-turbo" type="button" aria-pressed="false">Turbo</button>
+            </div>
+          </div>
+
+          <div class="mode-meters">
+            <div class="meter">
+              <div class="meter-top">
+                <span class="meter-label">Main brush</span>
+                <span class="meter-val" id="meter-main-val">80%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="meter-main-fill" style="width:80%;"></div></div>
+              <span class="meter-note">Ramps 0.2%/ms · cuts instantly on stop</span>
+            </div>
+
+            <div class="meter">
+              <div class="meter-top">
+                <span class="meter-label">Side brush (open floor)</span>
+                <span class="meter-val" id="meter-side-val">45%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill is-sage" id="meter-side-fill" style="width:45%;"></div></div>
+              <span class="meter-note">Lower rpm to avoid scattering debris</span>
+            </div>
+
+            <div class="meter">
+              <div class="meter-top">
+                <span class="meter-label">Side brush (wall edge)</span>
+                <span class="meter-val" id="meter-sidewall-val">70%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill is-sage" id="meter-sidewall-fill" style="width:70%;"></div></div>
+              <span class="meter-note">Engages when a wall is detected on the left side</span>
+            </div>
+
+            <div class="meter">
+              <div class="meter-top">
+                <span class="meter-label">Suction blower</span>
+                <span class="meter-val" id="meter-fan-val">75%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill is-steel" id="meter-fan-fill" style="width:75%;"></div></div>
+              <span class="meter-note">Ramps 0.1%/ms · scaled against 14.8 V</span>
+            </div>
+
+            <div class="meter">
+              <div class="meter-top">
+                <span class="meter-label">Suction blower (carpet)</span>
+                <span class="meter-val" id="meter-fancarpet-val">100%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill is-steel" id="meter-fancarpet-fill" style="width:100%;"></div></div>
+              <span class="meter-note" id="meter-carpet-note">Triggered via brush current (off until measured)</span>
+            </div>
+
+            <div class="meter">
+              <div class="meter-top">
+                <span class="meter-label">Drive speed (of 0.15 m/s max)</span>
+                <span class="meter-val" id="meter-speed-val">100%</span>
+              </div>
+              <div class="meter-track"><div class="meter-fill" id="meter-speed-fill" style="width:100%;"></div></div>
+              <span class="meter-note">Shuts down during ≥ 1.5 m transits over clean floor</span>
+            </div>
+          </div>
+
+          <div class="modes-foot">
+            <span>Switch live at runtime: <code>ros2 param set /cleaning mode quiet</code> or via the port 8080 web UI.</span>
+            <span class="mono">Starting values pending acoustic measurement</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 04: Dual-Compute Electronics & Power ===== -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="chapter-label">04 · Electronics &amp; Architecture</span>
+            <h2>Two processors, clear boundaries.</h2>
+          </div>
+          <p class="section-lead">If Linux or ROS 2 ever stalls, the ESP32-S3 keeps enforcing cliff, temperature, current, and bumper limits independently. Everything builds from replaceable off-the-shelf modules — no custom PCBs required.</p>
+        </div>
+
+        <div class="arch-grid reveal">
+          <div class="arch-node">
+            <span class="arch-node-eyebrow">Compute &amp; Navigation</span>
+            <h3>Raspberry Pi 5, 8 GB</h3>
+            <p class="arch-node-sub">Ubuntu 24.04 · ROS 2 Jazzy · Active Cooler · 2× hardware UARTs (header)</p>
+            <ul class="arch-list">
+              <li><strong>SLAM &amp; localization</strong><span class="mono">slam_toolbox</span></li>
+              <li><strong>Sensor fusion</strong><span class="mono">ekf_filter_node</span></li>
+              <li><strong>Planning &amp; obstacles</strong><span class="mono">Nav2 (0.15 m/s max)</span></li>
+              <li><strong>STL-19P lidar</strong><span class="mono">/dev/ttyAMA2 · 230,400</span></li>
+              <li><strong>Local web UI</strong><span class="mono">web_ui · :8080</span></li>
+              <li><strong>Current &amp; pressure (I2C)</strong><span class="mono">INA260 · MPRLS</span></li>
+            </ul>
+          </div>
+
+          <div class="arch-link" aria-label="Serial protocol v1">
+            <span class="arch-link-meta"><strong>RV v1 UART</strong><br>115,200 baud · 8N1<br>/dev/ttyAMA0</span>
+            <div class="arch-link-line" aria-hidden="true"></div>
+            <span class="arch-link-meta">16-byte little-endian<br>CRC-16/CCITT-FALSE<br>9 packet types · 50 Hz</span>
+          </div>
+
+          <div class="arch-node is-esp">
+            <span class="arch-node-eyebrow">Deterministic Safety Core</span>
+            <h3>ESP32-S3-DevKitC-1</h3>
+            <p class="arch-node-sub">N16R8 · 100 Hz control loop · 200 ms watchdog · A/B OTA · 125 routed wires</p>
+            <ul class="arch-list">
+              <li><strong>Motor drivers (×4)</strong><span class="mono">Pololu 4035 DRV8874</span></li>
+              <li><strong>5 V buck (5.5 A)</strong><span class="mono">Pololu 4091 D36V50F5</span></li>
+              <li><strong>Switches &amp; hold latch</strong><span class="mono">Pololu 2815 HP / 2814 MP</span></li>
+              <li><strong>GPIO expanders (×2)</strong><span class="mono">MCP23017-E/SP (0x20 / 0x21)</span></li>
+              <li><strong>IMU (UART-RVC)</strong><span class="mono">BNO085 · Adafruit 4754</span></li>
+              <li><strong>Cliff &amp; thermal</strong><span class="mono">7–8× VL53L4CD · 3–5× DS18B20</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="power-layout reveal">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Hardware interlock for safe charging</h3>
+                <p>A round DC-rated selector switch (RA1-1D-DC-2-B-4, 10 A / 28 V DC) isolates running and charging purely in hardware. A latch circuit cuts battery power on deep under-voltage. Toggle both states below.</p>
+              </div>
+              <div class="segmented" role="group" aria-label="Selector switch position">
+                <button class="seg-btn is-active" id="power-mode-run" type="button" aria-pressed="true">Run</button>
+                <button class="seg-btn" id="power-mode-charge" type="button" aria-pressed="false">Off / Charge</button>
+              </div>
+            </div>
+
+            <div class="schematic-wrap">
+              <svg class="schematic-svg" viewBox="0 0 680 232" role="img" aria-label="Interactive wiring schematic showing battery, fuses, round DC selector switch, hold latch, Pololu 2815, and 4-pin XLR charge jack">
+                <!-- Always live battery to fuses -->
+                <path class="sch-wire is-live" data-wire="always" d="M 105 90 L 145 90 L 145 52 L 175 52"/>
+                <path class="sch-wire is-live" data-wire="always" d="M 145 90 L 145 128 L 175 128"/>
+                <path class="sch-wire is-live" data-wire="always" d="M 245 128 L 285 128"/>
+
+                <!-- Run path (10 A fuse -> 2815, and switch Run -> hold circuit -> 2815 ON) -->
+                <path class="sch-wire is-live" data-wire="run" d="M 245 52 L 385 52"/>
+                <path class="sch-wire is-live" data-wire="run" d="M 335 100 L 352 100 L 352 114 L 368 114"/>
+                <path class="sch-wire is-live" data-wire="run" d="M 435 98 L 435 88"/>
+                <path class="sch-wire is-live" data-wire="run" d="M 485 62 L 525 62 L 525 38 L 548 38"/>
+                <path class="sch-wire is-live" data-wire="run" d="M 525 62 L 525 84 L 548 84"/>
+                <path class="sch-wire is-live" data-wire="run" d="M 525 62 L 525 130 L 548 130"/>
+
+                <!-- Charge path -->
+                <path class="sch-wire is-off" data-wire="charge" d="M 335 156 L 385 156 L 385 178 L 415 178"/>
+
+                <!-- Switch common pivot and movable lever -->
+                <circle class="sch-pivot" cx="285" cy="128" r="4"/>
+                <circle class="sch-dot-run" cx="335" cy="100" r="3.5"/>
+                <circle class="sch-dot-charge" cx="335" cy="156" r="3.5"/>
+                <line class="sch-lever" id="sch-lever" x1="285" y1="128" x2="335" y2="100"/>
+
+                <!-- Battery -->
+                <rect class="sch-box" x="12" y="64" width="93" height="52" rx="5"/>
+                <text class="sch-text" x="58" y="86" text-anchor="middle" font-weight="600">4S2P Pack</text>
+                <text class="sch-sub" x="58" y="102" text-anchor="middle">14.8 V · XT30+</text>
+
+                <!-- Fuse 10 A -->
+                <rect class="sch-box" x="175" y="34" width="70" height="36" rx="4"/>
+                <text class="sch-text" x="210" y="56" text-anchor="middle">10 A fuse</text>
+
+                <!-- Fuse 5 A -->
+                <rect class="sch-box" x="175" y="110" width="70" height="36" rx="4"/>
+                <text class="sch-text" x="210" y="132" text-anchor="middle">5 A fuse</text>
+
+                <!-- Main switch label -->
+                <text class="sch-text" x="288" y="182" text-anchor="middle" font-weight="600">Main switch</text>
+                <text class="sch-sub" x="288" y="196" text-anchor="middle">10 A DC · Run ↑ / Chg ↓</text>
+
+                <!-- Pololu 2815 -->
+                <rect class="sch-box-accent" x="385" y="36" width="100" height="52" rx="5"/>
+                <text class="sch-text" x="435" y="58" text-anchor="middle" font-weight="600">Pololu 2815</text>
+                <text class="sch-sub" x="435" y="74" text-anchor="middle">HP switch (ON)</text>
+
+                <!-- Hold circuit -->
+                <rect class="sch-box" x="368" y="98" width="122" height="32" rx="4"/>
+                <text class="sch-text" x="429" y="112" text-anchor="middle" font-weight="600">Hold Latch</text>
+                <text class="sch-sub" x="429" y="124" text-anchor="middle">Cuts on low batt.</text>
+
+                <!-- Loads -->
+                <rect class="sch-box" x="548" y="20" width="120" height="36" rx="4"/>
+                <text class="sch-text" x="608" y="38" text-anchor="middle">5 V (Pololu 4091)</text>
+                <text class="sch-sub" x="608" y="50" text-anchor="middle">Pi 5 · ESP32 · lidar · fans</text>
+
+                <rect class="sch-box" x="548" y="66" width="120" height="36" rx="4"/>
+                <text class="sch-text" x="608" y="84" text-anchor="middle">4× DRV8874</text>
+                <text class="sch-sub" x="608" y="96" text-anchor="middle">Drive · main &amp; side brush</text>
+
+                <rect class="sch-box" x="548" y="112" width="120" height="36" rx="4"/>
+                <text class="sch-text" x="608" y="130" text-anchor="middle">Pololu 2814 (MP)</text>
+                <text class="sch-sub" x="608" y="142" text-anchor="middle">Blower (BLDC 16.8 V)</text>
+
+                <!-- Charge jack -->
+                <rect class="sch-box" x="415" y="156" width="175" height="44" rx="5"/>
+                <text class="sch-text" x="502" y="175" text-anchor="middle" font-weight="600">4-pin XLR (NC4FD-LX)</text>
+                <text class="sch-sub" x="502" y="190" text-anchor="middle">Keyed · 4 (+), 1 (−), 2 (lock)</text>
+
+                <!-- Ground note -->
+                <text class="sch-sub" x="14" y="220">MR30 between shell wing and chassis (female on chassis): pin 1 (+), 2 (−), 3 charge lockout → GPIO47.</text>
+              </svg>
+            </div>
+
+            <div class="power-state-banner" id="power-state-banner" aria-live="polite"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Current budget at 13.0 V</h3>
+                <p>Battery-side estimate. Pack spec: ≥ 10 A continuous, 15 A for 2 s.</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Load</th>
+                    <th class="num">Typical</th>
+                    <th class="num">Peak, brief</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Raspberry Pi 5</td>
+                    <td class="num">0.9 A</td>
+                    <td class="num">2.1 A</td>
+                  </tr>
+                  <tr>
+                    <td>Lidar, ESP32, sensors, cooling fans</td>
+                    <td class="num">0.3 A</td>
+                    <td class="num">0.3 A</td>
+                  </tr>
+                  <tr>
+                    <td>Suction blower (BLDC)</td>
+                    <td class="num">2.0 A</td>
+                    <td class="num">3.1 A</td>
+                  </tr>
+                  <tr>
+                    <td>Drive motors (×2)</td>
+                    <td class="num">0.8 A</td>
+                    <td class="num">4.2 A</td>
+                  </tr>
+                  <tr>
+                    <td>Main brush</td>
+                    <td class="num">0.4 A</td>
+                    <td class="num">2.1 A</td>
+                  </tr>
+                  <tr>
+                    <td>Side brush</td>
+                    <td class="num">0.2 A</td>
+                    <td class="num">0.7 A</td>
+                  </tr>
+                  <tr class="total-row">
+                    <td>Total</td>
+                    <td class="num">4.6 A</td>
+                    <td class="num">12.5 A</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:14px 0 0;font-size:0.82rem;color:var(--ink-subtle);">Typical 4.6 A at 13.0 V equals ~60 W (~56 min modeled runtime on 55.5 Wh). Reaching peak requires every motor stalling simultaneously — ESP32 shuts stalled motors off after 1 s before the 10 A fuse normally opens.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05: Safety & Engineering Review ===== -->
+    <section class="section" id="safety">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="chapter-label">05 · Safety &amp; Review</span>
+            <h2>Engineered around failure modes and an 80 kg step load.</h2>
+          </div>
+          <p class="section-lead">Internal design reviews (latest Dec 31, 2026), thermal network modeling, CalculiX FEA cross-checks, and an independent CAD audit shaped everything from skid shoes and fuse standoffs to cliff sensing, mandatory IMU checks, and a keyed 4-pin XLR charge port.</p>
+        </div>
+
+        <div class="safety-grid reveal">
+          <article class="safety-card">
+            <span class="safety-metric is-accent">ESP32-S3 · 100 Hz</span>
+            <h3>Deterministic safety stops</h3>
+            <ul>
+              <li><strong>7 cliff sensors (VL53L4CD):</strong> 3 front incl. center sensor (≥ 23 mm margin to front caster at 0.15 m/s), 2 side, and 2 rear.</li>
+              <li><strong>4 bumper switches (Panasonic ASQ10417):</strong> IP67 with generous over-travel for oblique hits and 2.2 kΩ pull-ups; missing I2C reads also block reversing.</li>
+              <li><strong>Tilt, lift &amp; IMU:</strong> &gt; 25° for 0.3 s, all five front/side cliff sensors airborne, or missing/frozen BNO085 stops motion and blocks arming.</li>
+              <li><strong>Stall &amp; PTC protection:</strong> 1 s motor stall cutoff plus 5× PTCs (≥ 30 V, ≥ 4 mm from plastic; side-brush PTC sized for short-circuit protection).</li>
+              <li><strong>Thermal &amp; battery:</strong> 60 °C motor / 45 °C battery limits. Return-to-start at 13.8 V, stop at 13.0 V with rest-voltage check (14.2 V) and hardware cut after 2 min — or immediately at ≤ 12.0 V and 5–10 V at boot.</li>
+              <li><strong>Physical start button:</strong> ROS 2 can never arm the robot unattended. A 200 ms watchdog kills <code>SLEEP</code> and the blower.</li>
+            </ul>
+          </article>
+
+          <article class="safety-card">
+            <span class="safety-metric">UL 94 V-0 · IEC 62133-2</span>
+            <h3>Flame resistance &amp; battery safety</h3>
+            <ul>
+              <li><strong>Material zoning:</strong> ~1.54 kg of PETG V-0 surrounds the battery bay, power board, controller board, charge jack, and motors.</li>
+              <li><strong>Purchased 4S2P pack:</strong> factory-fitted XT30 female, cell balancing, charge/discharge thermal cutoff, and IEC 62133-2 / UN 38.3 certification.</li>
+              <li><strong>Keyed 4-pin XLR charge port:</strong> Neutrik NC4FD-LX (recessed female sockets on <code>charge_plate</code>) and NC4MXX plug; plug into the robot before the wall outlet because the charger cable carries male pins.</li>
+              <li><strong>Main switch &amp; disconnect:</strong> round DC-rated selector (RA1-1D-DC-2-B-4, 10 A / 28 V DC). XT30 serves as the hard safety disconnect (Pololu 2815 is not an emergency cutoff).</li>
+            </ul>
+          </article>
+
+          <article class="safety-card">
+            <span class="safety-metric">80 kg step load · target SF ≥ 1.5</span>
+            <h3>Strength &amp; skid shoes</h3>
+            <ul>
+              <li><strong>Turret cap:</strong> 6 mm thick, 100% infill, wider pillars → <strong>0.74 mm</strong> deflection under 800 N (limit 1.1 mm; clearance 2.2 mm).</li>
+              <li><strong>Wheel axles via skid shoes:</strong> four skid shoes sit 4 mm off the floor to take load as tires compress → axle stress drops from ~750 MPa to <strong>~90 MPa</strong>.</li>
+              <li><strong>Rear bulkhead:</strong> +2 mm thicker with 6 walls on <code>center_rear</code> yields SF <strong>1.68</strong> under one-sided 80 kg load (after opened M3 brush bores).</li>
+              <li><strong>CalculiX cross-check:</strong> top lid (SF 1.79–1.94) and shell (SF 1.60) verified against Gmsh/CalculiX 2.21.</li>
+              <li><strong>Other parts:</strong> rear deck 1.78 · 80 kg over one front pillar: cap 2.84, deck 1.63, bulkhead 1.54 · bulkhead under turret 5.98 · skid shoes 2.98. Poor layer adhesion could still crack near ~42 kg (0.52×).</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="eng-gallery-head reveal">
+          <h3>Engineering figures from the design reviews</h3>
+          <span>Click any figure to enlarge</span>
+        </div>
+
+        <div class="eng-grid reveal">
+          <figure class="eng-card">
+            <button class="media-frame-btn" type="button" data-lightbox data-src="assets/engineering/varme-snitt.png" data-caption="Horizontal CAD section at z = 47 mm used for the thermal network model (front at bottom): central battery, Pi 5 and controller board on the side shelves, radial blower and HEPA cassette at the rear.">
+              <img src="assets/engineering/varme-snitt.png" alt="CAD horizontal cross-section at z = 47 mm used for thermal modeling" loading="lazy">
+              <span class="media-zoom-hint">Enlarge ↗</span>
+            </button>
+            <div class="eng-card-body">
+              <strong>Thermal section (z = 47 mm)</strong>
+              <p>Basis for the thermal network that drove the 40 mm Noctua fan and dedicated temperature-probe mounts.</p>
+            </div>
+          </figure>
+
+          <figure class="eng-card">
+            <button class="media-frame-btn" type="button" data-lightbox data-src="assets/engineering/kapa-spanning.png" data-caption="Von Mises stress distribution in the initial turret cap under an 800 N point load — showed the need for 6 mm thickness, 100% infill, and wider support pillars.">
+              <img src="assets/engineering/kapa-spanning.png" alt="FEA von Mises stress plot of the turret cap under 800 N" loading="lazy">
+              <span class="media-zoom-hint">Enlarge ↗</span>
+            </button>
+            <div class="eng-card-body">
+              <strong>Turret cap FEA stress</strong>
+              <p>800 N step-load study that drove reinforcement of the turret cap, lidar deck, and rear bulkhead.</p>
+            </div>
+          </figure>
+
+          <figure class="eng-card">
+            <button class="media-frame-btn" type="button" data-lightbox data-src="assets/engineering/borstmotor-kylning.png" data-caption="Dec 28 addition: dedicated 25 mm fan and air hood on the brush motor (~51 °C modeled vs. ~62 °C uncooled), DS18B20 sensor brackets on drive motor and battery bay, and standoff-mounted PTC fuse board.">
+              <img src="assets/engineering/borstmotor-kylning.png" alt="CAD view of the 25 mm brush-motor fan, air hood, temperature probes, and PTC fuse board" loading="lazy">
+              <span class="media-zoom-hint">Enlarge ↗</span>
+            </button>
+            <div class="eng-card-body">
+              <strong>Brush cooling &amp; fuse board</strong>
+              <p>Dedicated 25 mm air hood, temperature-probe brackets, and PTC board on standoffs ≥ 4 mm from plastic.</p>
+            </div>
+          </figure>
+
+          <figure class="eng-card">
+            <button class="media-frame-btn" type="button" data-lightbox data-src="assets/engineering/oversikt.png" data-caption="Four-view CAD reference sheet (isometric top, underside, front, and top) driving both concept renders and all 31 exported 3MF files.">
+              <img src="assets/engineering/oversikt.png" alt="Four-view CAD drawing showing isometric top, underside, front, and top views" loading="lazy">
+              <span class="media-zoom-hint">Enlarge ↗</span>
+            </button>
+            <div class="eng-card-body">
+              <strong>CAD overview (4 views)</strong>
+              <p>Reference sheet directly from the parametric model — exported as STEP, 3MF, and STL.</p>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 06: Interactive Lidar-SLAM Simulation (Dark) ===== -->
+    <section class="section band-dark" id="simulation">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="chapter-label">06 · Lidar-SLAM Simulation</span>
+            <h2>Follow a real simulated cleaning run.</h2>
+          </div>
+          <p class="section-lead">Replays are exported straight from the project's Python simulator (<code>ros2/src/vacuum_sim</code>). The robot only receives wheel odometry, IMU heading, and lidar range rays offset 4.6 cm behind the drive axle.</p>
+        </div>
+
+        <div class="sim-shell reveal">
+          <div class="sim-topbar">
+            <div class="control-group" role="group" aria-label="Choose floor plan">
+              <button class="ctl-btn is-active" id="sim-layout-home" type="button">Two rooms</button>
+              <button class="ctl-btn" id="sim-layout-studio" type="button">Studio</button>
+              <button class="ctl-btn" id="sim-layout-noise" type="button">Two rooms + noise</button>
+            </div>
+            <div class="control-group" role="group" aria-label="Playback speed">
+              <button class="ctl-btn" id="sim-speed-1" type="button">1×</button>
+              <button class="ctl-btn is-active" id="sim-speed-4" type="button">4×</button>
+              <button class="ctl-btn" id="sim-speed-10" type="button">10×</button>
+            </div>
+          </div>
+
+          <div class="sim-metrics" aria-live="polite">
+            <div class="sim-metric">
+              <span class="sim-metric-val" id="sim-stat-time">0 s</span>
+              <span class="sim-metric-lbl">Simulated time</span>
+            </div>
+            <div class="sim-metric">
+              <span class="sim-metric-val" id="sim-stat-area">0.00 m²</span>
+              <span class="sim-metric-lbl">Brushed floor area</span>
+            </div>
+            <div class="sim-metric">
+              <span class="sim-metric-val" id="sim-stat-pct">0.0%</span>
+              <span class="sim-metric-lbl">Share of open floor</span>
+            </div>
+            <div class="sim-metric">
+              <span class="sim-metric-val" id="sim-stat-err">Cleaning…</span>
+              <span class="sim-metric-lbl">Return error at dock</span>
+            </div>
+          </div>
+
+          <div class="sim-stage">
+            <canvas id="slam-canvas" aria-label="Interactive Lidar-SLAM and coverage path replay"></canvas>
+            <div class="sim-legend" aria-hidden="true">
+              <span><i class="sim-swatch" style="background:#F0EAE0;"></i>Lidar wall map</span>
+              <span><i class="sim-swatch" style="background:#40916C;"></i>17 cm brush swath</span>
+              <span><i class="sim-swatch" style="background:#D9623B;"></i>Robot Ø 34 cm</span>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group">
+              <button class="ctl-btn is-active" id="sim-play" type="button">Pause</button>
+              <button class="ctl-btn" id="sim-reset" type="button">Restart</button>
+            </div>
+            <div class="sim-scrubber">
+              <label for="sim-seek" class="sr-only">Timeline</label>
+              <input class="range-input" id="sim-seek" type="range" min="0" max="100" value="0">
+            </div>
+          </div>
+
+          <div class="sim-toggles">
+            <label class="sim-toggle"><input id="sim-opt-rays" type="checkbox" checked> Laser rays</label>
+            <label class="sim-toggle"><input id="sim-opt-pillars" type="checkbox"> Turret pillar mask (±13.5°)</label>
+            <label class="sim-toggle"><input id="sim-opt-walls" type="checkbox" checked> Floor plan</label>
+            <span class="sim-layout-desc" id="sim-layout-desc">Loading simulation data…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 07: Technical Specifications, 3D Print & Status ===== -->
+    <section class="section" id="specifications">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="chapter-label">07 · Specs &amp; 3D Printing</span>
+            <h2>Every number, all 31 printable parts.</h2>
+          </div>
+          <p class="section-lead">Complete reference for the hardware, the 31 validated 3MF files in <code>cad/3mf/</code>, and a candid checklist of what remains before the first physical floor run.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Technical documentation">
+          <button class="tab-btn is-active" id="tab-specs" type="button" role="tab" data-tab="specs" aria-selected="true">Specifications</button>
+          <button class="tab-btn" id="tab-print" type="button" role="tab" data-tab="print" aria-selected="false">3D Printing (31 parts)</button>
+          <button class="tab-btn" id="tab-status" type="button" role="tab" data-tab="status" aria-selected="false">Project Status &amp; Next Steps</button>
+        </div>
+
+        <!-- Tab 1: Specs -->
+        <div class="tab-panel is-active" data-panel="specs" role="tabpanel" aria-labelledby="tab-specs">
+          <div class="specs-two-col">
+            <div class="spec-card">
+              <h3>Dimensions &amp; Mechanics</h3>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <tbody>
+                    <tr><td>Outer diameter / height</td><td class="num">Ø 340 × 115 mm</td></tr>
+                    <tr><td>Top deck height</td><td class="num">84 mm</td></tr>
+                    <tr><td>Estimated weight</td><td class="num">~4.0 kg</td></tr>
+                    <tr><td>Wheel track / drive wheels</td><td class="num">240 mm · Ø 66 × 18 mm</td></tr>
+                    <tr><td>Lidar offset (behind axle)</td><td class="num">x −46 mm · z 99 mm</td></tr>
+                    <tr><td>Main brush &amp; drive</td><td class="num">Eufy 11S · GT2 16/20 · 110 mm</td></tr>
+                    <tr><td>Heat-set inserts / magnets</td><td class="num">66× M3 · 4× N42 10×3 mm</td></tr>
+                    <tr><td>Minimum build plate</td><td class="num">256 × 256 mm</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="spec-card">
+              <h3>Compute, Sensors &amp; Power</h3>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <tbody>
+                    <tr><td>Main computer</td><td class="num">Raspberry Pi 5, 8 GB</td></tr>
+                    <tr><td>Safety &amp; motor MCU</td><td class="num">ESP32-S3-DevKitC-1-N16R8</td></tr>
+                    <tr><td>Lidar</td><td class="num">LDROBOT STL-19P (D500)</td></tr>
+                    <tr><td>IMU</td><td class="num">BNO085 (UART-RVC)</td></tr>
+                    <tr><td>Cliff &amp; bumper sensors</td><td class="num">7× VL53L4CD · 4× ASQ10417</td></tr>
+                    <tr><td>Temperature (1-Wire)</td><td class="num">3× DS18B20 (ready for 5×)</td></tr>
+                    <tr><td>Battery</td><td class="num">4S2P Li-ion · 14.8 V · ~5 Ah</td></tr>
+                    <tr><td>Charge jack / switch</td><td class="num">4-pin XLR · RA1-1D-DC (10 A DC)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="spec-card">
+              <h3>Cleaning &amp; Airflow</h3>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <tbody>
+                    <tr><td>Suction blower</td><td class="num">BLDC 4S (&gt; 739 Pa @ 10 l/s, TBD)</td></tr>
+                    <tr><td>Filter cassette</td><td class="num">HEPA 70 × 46 × 7 mm</td></tr>
+                    <tr><td>Estimated airflow</td><td class="num">4–7 l/s (4× vs. v1)</td></tr>
+                    <tr><td>Drive motors</td><td class="num">2× JGB37-520 · 12 V · 100 rpm</td></tr>
+                    <tr><td>Main / side brush motors</td><td class="num">GA25-370 (500) · N20 (150 rpm)</td></tr>
+                    <tr><td>Chassis / brush cooling</td><td class="num">40 mm Noctua · 25 mm axial</td></tr>
+                    <tr><td>Lane spacing / brush width</td><td class="num">15 cm / 17 cm</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="spec-card">
+              <h3>Software &amp; Interfaces</h3>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <tbody>
+                    <tr><td>OS &amp; robotics stack</td><td class="num">Ubuntu 24.04 · ROS 2 Jazzy</td></tr>
+                    <tr><td>Firmware framework</td><td class="num">ESP-IDF 5.5 · A/B OTA</td></tr>
+                    <tr><td>MCU UART protocol</td><td class="num">RV v1 · 115,200 baud · CRC-16</td></tr>
+                    <tr><td>Lidar UART</td><td class="num">/dev/ttyAMA2 · 230,400 baud</td></tr>
+                    <tr><td>Max speed / PWM</td><td class="num">0.15 m/s · 25 kHz V-comp.</td></tr>
+                    <tr><td>Local web UI</td><td class="num">HTTP :8080 (requires web_token*)</td></tr>
+                    <tr><td>Early rough BOM estimate</td><td class="num">~4,000–7,000 SEK excl. V-0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="margin:10px 0 0;font-size:0.76rem;color:var(--ink-subtle);">*Without <code>web_token</code> configured, other devices on the network only get read-only status and map access.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: 3D Print (all 31 parts synced with docs/utskrift.md) -->
+        <div class="tab-panel" data-panel="print" role="tabpanel" aria-labelledby="tab-print" hidden>
+          <div class="print-toolbar">
+            <div class="segmented" role="group" aria-label="Filter filament type">
+              <button class="seg-btn is-active" id="filter-all" type="button" aria-pressed="true">All (31)</button>
+              <button class="seg-btn" id="filter-v0" type="button" aria-pressed="false">PETG V-0 (20)</button>
+              <button class="seg-btn" id="filter-petg" type="button" aria-pressed="false">Standard PETG (11)</button>
+            </div>
+            <div class="print-summary">
+              <span id="print-count">Showing 31 of 31 3MF files</span>
+              <span>· ~1.54 kg V-0 + ~0.65 kg PETG (~53 h on H2S)</span>
+            </div>
+          </div>
+
+          <div class="print-table-wrap table-scroll">
+            <table class="data-table" id="print-table">
+              <thead>
+                <tr>
+                  <th>3MF file</th>
+                  <th>Part</th>
+                  <th>Material</th>
+                  <th class="num">Walls</th>
+                  <th class="num">Infill</th>
+                  <th class="num">Support</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-material="v0"><td><code>petg-v0/battery_lid.3mf</code></td><td>Battery lid (with IMU pocket)</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">40%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/center_front.3mf</code></td><td>Center chassis front <span class="pill pill-wait">hold</span></td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">6</td><td class="num">30%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/charge_plate.3mf</code></td><td>XLR charge-jack mounting plate</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">100%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/fan_bracket.3mf</code></td><td>Blower bracket <span class="pill pill-wait">hold</span></td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">3</td><td class="num">25%</td><td class="num">yes</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/lid.3mf</code></td><td>Top service hatch</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">100%</td><td class="num">yes</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/module.3mf</code></td><td>Brush module <span class="pill pill-wait">hold</span></td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">30%</td><td class="num">yes</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/motor_hood.3mf</code></td><td>Brush-motor air hood <span class="pill pill-wait">hold</span></td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">100%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/sensor_saddle.3mf</code></td><td>Drive-motor sensor saddle</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">100%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/sensor_shelf.3mf</code></td><td>Sensor-board shelf</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">40%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/shell_l.3mf</code></td><td>Shell wing (charge port) <span class="pill pill-wait">hold</span></td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">100%</td><td class="num">yes</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/shell_r.3mf</code></td><td>Shell wing (right)</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">100%</td><td class="num">yes</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/side_clamp.3mf</code></td><td>Side-brush motor clamp</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">100%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/skid_a.3mf</code></td><td>Skid shoe (print 2×)</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">100%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/skid_b.3mf</code></td><td>Skid shoe mirrored (print 2×)</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">100%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/switch_blank.3mf</code></td><td>Dustbin-switch blanking plug</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">100%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/tray_l.3mf</code></td><td>Electronics tray (Pi 5)</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">3</td><td class="num">25%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/tray_r.3mf</code></td><td>Electronics tray (ESP32)</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">3</td><td class="num">25%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/window_blank.3mf</code></td><td>Sensor-window blanking plug</td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">100%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/wing_l.3mf</code></td><td>Chassis wing (left) <span class="pill pill-wait">hold</span></td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">30%</td><td class="num">no</td></tr>
+                <tr data-material="v0"><td><code>petg-v0/wing_r.3mf</code></td><td>Chassis wing (power &amp; PTC) <span class="pill pill-wait">hold</span></td><td><span class="pill pill-v0">PETG V-0</span></td><td class="num">4</td><td class="num">30%</td><td class="num">no</td></tr>
+
+                <tr data-material="petg"><td><code>petg/belt_cover.3mf</code></td><td>Belt cover <span class="pill pill-wait">hold</span></td><td><span class="pill pill-petg">PETG</span></td><td class="num">3</td><td class="num">25%</td><td class="num">no</td></tr>
+                <tr data-material="petg"><td><code>petg/bin.3mf</code></td><td>Dustbin (magnet pause 45.6 mm) <span class="pill pill-wait">hold</span></td><td><span class="pill pill-petg">PETG</span></td><td class="num">3</td><td class="num">25%</td><td class="num">yes</td></tr>
+                <tr data-material="petg"><td><code>petg/bin_lid.3mf</code></td><td>Dustbin lid</td><td><span class="pill pill-petg">PETG</span></td><td class="num">3</td><td class="num">25%</td><td class="num">no</td></tr>
+                <tr data-material="petg"><td><code>petg/brush_guard.3mf</code></td><td>Brush guard <span class="pill pill-wait">hold</span></td><td><span class="pill pill-petg">PETG</span></td><td class="num">3</td><td class="num">25%</td><td class="num">no</td></tr>
+                <tr data-material="petg"><td><code>petg/bumper_l.3mf</code></td><td>Bumper half (long)</td><td><span class="pill pill-petg">PETG</span></td><td class="num">4</td><td class="num">25%</td><td class="num">no</td></tr>
+                <tr data-material="petg"><td><code>petg/bumper_r.3mf</code></td><td>Bumper half (short)</td><td><span class="pill pill-petg">PETG</span></td><td class="num">4</td><td class="num">25%</td><td class="num">no</td></tr>
+                <tr data-material="petg"><td><code>petg/camera_holder.3mf</code></td><td>Camera holder</td><td><span class="pill pill-petg">PETG</span></td><td class="num">4</td><td class="num">40%</td><td class="num">yes</td></tr>
+                <tr data-material="petg"><td><code>petg/center_rear.3mf</code></td><td>Center chassis rear (pause 50.2 mm) <span class="pill pill-wait">hold</span></td><td><span class="pill pill-petg">PETG</span></td><td class="num">6</td><td class="num">30%</td><td class="num">yes</td></tr>
+                <tr data-material="petg"><td><code>petg/deck.3mf</code></td><td>Lidar deck</td><td><span class="pill pill-petg">PETG</span></td><td class="num">4</td><td class="num">100%</td><td class="num">yes</td></tr>
+                <tr data-material="petg"><td><code>petg/turret_cap.3mf</code></td><td>Turret cap (6 mm)</td><td><span class="pill pill-petg">PETG</span></td><td class="num">4</td><td class="num">100%</td><td class="num">no</td></tr>
+                <tr data-material="petg"><td><code>petg/turret_ring.3mf</code></td><td>Turret ring</td><td><span class="pill pill-petg">PETG</span></td><td class="num">4</td><td class="num">40%</td><td class="num">no</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="print-notes">
+            <div class="print-note-box">
+              <strong>Magnet pauses (N42 10 × 3 mm)</strong>
+              Pause <code>center_rear.3mf</code> at 50.2 mm and <code>bin.3mf</code> at 45.6 mm. Verify the magnet pockets stay free of support material before slicing.
+            </div>
+            <div class="print-note-box">
+              <strong>Bed fit &amp; H2S archive</strong>
+              <code>shell_l.3mf</code> is rotated 7° to keep the Bambu X1/P1 filament-cutter exclusion zone clear. All 31 3MF files and <code>cad/H2S.zip</code> are automatically verified by <code>scripts/check_repo.py</code>.
+            </div>
+            <div class="print-note-box">
+              <strong>11 parts on hold</strong>
+              Wait on <code>module</code>, <code>belt_cover</code>, <code>brush_guard</code>, <code>motor_hood</code>, <code>center_rear</code>, and <code>bin</code> (brush module &amp; magnets), <code>wing_l</code>/<code>wing_r</code> (M3 head clearance), <code>fan_bracket</code> (blower &amp; seal), <code>center_front</code> (battery &amp; main switch dimensions), and <code>shell_l</code> (test-fit <code>charge_plate</code> first).
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Honest Status -->
+        <div class="tab-panel" data-panel="status" role="tabpanel" aria-labelledby="tab-status" hidden>
+          <div class="status-columns">
+            <div class="status-col">
+              <h3>Complete in design &amp; simulation</h3>
+              <ul class="check-list">
+                <li><span class="check-badge is-done">✓</span><span>31 3MF print files grouped by filament class (20 PETG V-0, 11 standard PETG), <code>cad/H2S.zip</code>, and STEP/STL exports.</span></li>
+                <li><span class="check-badge is-done">✓</span><span>7× VL53L4CD (incl. front-center cliff sensor), ASQ10417 bumper switches, keyed 4-pin XLR on replaceable <code>charge_plate</code>, DC-rated selector switch (10 A / 28 V DC), and 6-stage BOM.</span></li>
+                <li><span class="check-badge is-done">✓</span><span>ESP32-S3 firmware with safety stops, 0.15 m/s cap, 25 kHz PWM, mandatory IMU check, hold-latch control (&lt; 10 V cutoff), 3–5× DS18B20, and A/B UART-OTA.</span></li>
+                <li><span class="check-badge is-done">✓</span><span>ROS 2 package <code>vacuum_robot</code>: serial bridge, pillar filter, EKF, SLAM, Nav2, wall follower, room queue, weekly schedule, <code>pi_sensors</code>, calibration view, and optional camera in <code>web_ui</code>.</span></li>
+                <li><span class="check-badge is-done">✓</span><span>125-wire control-board routing layout, <code>bench_tool.py</code> with CSV/resonance sweep support, and bench-test checklist.</span></li>
+              </ul>
+            </div>
+
+            <div class="status-col">
+              <h3>Remaining before first floor run</h3>
+              <ul class="check-list">
+                <li><span class="check-badge is-pending">!</span><span>Order BOM stages 1–2 and obtain written supplier confirmation for the battery pack (IEC 62133-2, UN 38.3, dimensional drawing) and blower (16.8 V, &gt; 739 Pa @ 10 l/s).</span></li>
+                <li><span class="check-badge is-pending">!</span><span>Print test coupons (<code>fit_rigid</code>, <code>fit_7mm</code>, <code>charge_plate</code>, <code>trial.stl</code>), measure purchased parts, and perform one consolidated CAD revision for the 11 held parts.</span></li>
+                <li><span class="check-badge is-pending">!</span><span>Bench-test VL53L4CD behind acrylic over floor/drop edges, ASQ10417 switch travel in a jig, hold latch on a breadboard, and stopping distance at 0.15 m/s.</span></li>
+                <li><span class="check-badge is-pending">!</span><span>Compile <code>firmware/esp32</code> with ESP-IDF 5.5.7, verify STL-19P on Pi 5, and exercise UART-OTA plus automatic rollback.</span></li>
+                <li><span class="check-badge is-pending">!</span><span>Calibrate current limits in <code>robot_config.h</code>, test every safety stop on blocks, and have a qualified person inspect battery and charging wiring.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="14.2" fill="var(--bg-elevated)" stroke="var(--ink)" stroke-width="1.5"/>
+              <path d="M11 2.8v26.4M21 2.8v26.4" stroke="var(--line-strong)" stroke-width="1"/>
+              <circle cx="16" cy="11.2" r="4.6" fill="var(--accent)"/>
+              <circle cx="16" cy="21.5" r="1.7" fill="var(--accent)"/>
+            </svg>
+            <span>Lidar Robot Vacuum</span>
+          </div>
+          <p>Custom robot vacuum featuring 360° lidar-SLAM, UL 94 V-0 3D-printed chassis, Raspberry Pi 5, and ESP32-S3. Full CAD, firmware, and ROS 2 source code reside in a private repository.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Portfolio links">
+          <a href="../#/project/lidar-robot-vacuum">Project write-up</a>
+          <a href="../#projects">All projects</a>
+          <a href="#model-3d">3D CAD viewer</a>
+          <a href="#simulation">SLAM replay</a>
+          <a href="#specifications">Specs &amp; 31 3MF parts</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Data and 3D geometry exported directly from the project's CAD, firmware, and ROS 2 files.</span>
+        <span>Concept renders created using the CAD overview sheet as reference.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Lightbox Modal ===== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="Enlarged image">
+    <button class="lightbox-btn lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
+    <button class="lightbox-btn lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">‹</button>
+    <button class="lightbox-btn lightbox-next" id="lightbox-next" type="button" aria-label="Next image">›</button>
+    <div class="lightbox-dialog">
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+      <div class="lightbox-meta">
+        <p id="lightbox-caption" style="margin:0;"></p>
+        <span id="lightbox-index">1 / 9</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/viewer3d.js" defer></script>
+  <script src="js/slam-sim.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

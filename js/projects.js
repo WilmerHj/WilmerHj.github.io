@@ -12,6 +12,31 @@ function getYoutubeId(url) {
 
 const projects = [
   {
+    slug: 'lidar-robot-vacuum',
+    title: 'Custom 360° Lidar-SLAM Robot Vacuum',
+    subtitle: 'Full mechanical, thermal, FEA, ESP32-S3, and ROS 2 design — with interactive 3D CAD & SLAM showcase',
+    stack: [
+      'ROS 2 Jazzy',
+      'ESP32-S3 (ESP-IDF)',
+      'Lidar-SLAM & Nav2',
+      'CAD & 3D Printing (PETG V-0)',
+      'CalculiX FEA',
+      'Thermal & Power Design',
+      'Python Simulation'
+    ],
+    images: [
+      'robot-vacuum/assets/renders/hero-studio.png',
+      'robot-vacuum/assets/renders/cutaway-internals.png',
+      'robot-vacuum/assets/engineering/kapa-spanning.png',
+      'robot-vacuum/assets/engineering/varme-snitt.png',
+      'robot-vacuum/assets/engineering/borstmotor-kylning.png',
+      'robot-vacuum/assets/engineering/oversikt.png',
+      'robot-vacuum/assets/renders/underside-studio.png',
+      'robot-vacuum/assets/renders/lidar-detail.png'
+    ],
+    contentFile: 'content/projects/lidar-robot-vacuum.md'
+  },
+  {
     slug: 'bolted-joints-open-fea',
     title: 'Bolted joints in open-source FEA',
     subtitle: 'How much of the plate should a simplified bolt model tie together?',
