@@ -498,3 +498,69 @@ body.lightbox-open {
     width: 100%;
   }
 }
+
+/* ---------- Theme toggle and dark mode ---------- */
+.theme-toggle {
+  cursor: pointer;
+  font: inherit;
+}
+:root {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111318;
+  --panel: #1a1d24;
+  --ink: #e5e7eb;
+  --muted: #9ca3af;
+  --line: #343946;
+}
+:root[data-theme="dark"] :is(.tab, .chip, .btn-secondary) {
+  background: #242833;
+  border-color: var(--line);
+  color: var(--ink);
+}
+:root[data-theme="dark"] :is(.tab.active, .btn-primary, .showcase-cta) {
+  background: #e5e7eb;
+  border-color: #e5e7eb;
+  color: #111318;
+}
+:root[data-theme="dark"] :is(.card, .detailbox, .kpi, .tool-card, .plot-card, .sample-card) {
+  border-color: var(--line);
+}
+:root[data-theme="dark"] :is(.subtitle, .stack) {
+  color: var(--muted);
+}
+:root[data-theme="dark"] :is(.report p, .report li, .lead) {
+  color: #cbd0d8;
+}
+:root[data-theme="dark"] :is(.back, .projnav a) {
+  color: var(--ink);
+}
+:root[data-theme="dark"] :is(.report, .detailbox) a:not(.tab, .showcase-cta) {
+  color: #8ab4f8;
+}
+/* Figures keep a white backing so plots with transparent backgrounds stay readable */
+:root[data-theme="dark"] :is(.shot, .detail-images img, .detailhead img) {
+  background: #fff;
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .shot:empty {
+  background: var(--panel);
+}
+:root[data-theme="dark"] :is(.bolt-study, .robot-study) th,
+:root[data-theme="dark"] table.res th {
+  background: #242833;
+}
+:root[data-theme="dark"] table.res :is(th, td),
+:root[data-theme="dark"] .util {
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .util {
+  background: var(--line);
+}
+:root[data-theme="dark"] :is(.fem-form input, .fem-form select, .ctl input[type=number], .ctl select) {
+  background: #111318;
+  color: var(--ink);
+  border-color: var(--line);
+}
