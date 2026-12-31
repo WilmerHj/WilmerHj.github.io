@@ -364,6 +364,17 @@ body.lightbox-open {
     max-height: 82vh;
   }
 }
+.bolt-study a:has(> img) {
+  display: block;
+  contain: inline-size;
+}
+.bolt-study a > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+}
 .bolt-study table {
   width: 100%;
   border-collapse: collapse;

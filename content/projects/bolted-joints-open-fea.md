@@ -33,7 +33,9 @@ For each element I divided the smallest Jacobian determinant by the largest acro
 
 I applied the NASA and T43A random vibration spectra in the axial and transverse directions with 1% modal damping and a friction coefficient of 0.2. I tracked the volume-weighted 95th percentile (P95) of RMS von Mises stress within 18 mm of the bolt axis. I excluded a 1.5 mm band around the outer washer and nut edges and, beyond a radius of 12 mm, around the plate interface.
 
-*Figure 3 shows the evaluation region in blue, the fine-mesh comparison across four load cases and the NASA refinement curves. The green curve uses the contact footprint from the preloaded solid.*
+[![Plate stress across three meshes under axial and transverse NASA excitation, with the evaluation region highlighted in blue.](images/BoltedJoints/convergence.png)](images/BoltedJoints/convergence.png)
+
+*Figure 3. The blue region marks where I sampled plate stress. The green curves use the contact footprint from the preloaded solid. Under axial excitation, the largest change in that model occurs between the last two meshes.*
 
 | Plate P95 (MPa) | G1 | G2 | G3 |
 |---|---:|---:|---:|
@@ -66,7 +68,9 @@ The biggest surprise was the solid model. Locking the contact surfaces for vibra
 
 I added the 1 mm under-head fillet from the CAD model and assumed 0.3 mm rounding at selected contact edges. I kept the background mesh fixed and refined the fillet and edges locally. From R1 to R3, target edge sizes were 0.12, 0.07 and 0.04 mm. At the fillet I used 0.25, 0.167 and 0.11 mm. The three meshes contained 61,907, 83,469 and 111,735 nodes. The finest had 23,724 hexes and a minimum Jacobian ratio of 0.514.
 
-*Figure 4 shows the local mesh above the peak stresses across the three meshes for preload, frictional contact and locked contact. The separate diamonds show a sensitivity check with 0.6 mm edge radii.*
+[![Mesh close-ups at the bolt head, washer and nut above peak stress plots for preload, frictional contact and locked contact.](images/BoltedJoints/fillet.png)](images/BoltedJoints/fillet.png)
+
+*Figure 4. Follow the blue line for the under-head fillet. Its vibration amplitude stays near 32 MPa with frictional contact (centre) but swings from 103 to 147 to 39 MPa with locked contact (right). The diamonds show a separate test with 0.6 mm edge radii.*
 
 | Peak amplitude (MPa) | R1 | R2 | R3 |
 |---|---:|---:|---:|
@@ -81,9 +85,11 @@ As independent checks, the fine model recovered 38,163 N of the prescribed 38,16
 
 ## Friction, fatigue and computation time
 
-*Figure 5 compares solver time with two ranking scores. The right panel shows plate stress relative to the locked solid for each load case. Filled markers use a friction coefficient of 0.2 and open markers use 0.1.*
-
 Reducing friction from 0.2 to 0.1 raised the solid model's plate P95 by 5–12% and shortened the predicted life at the 95th percentile of damage by 17–37%. I used Dirlik cycle counting with a Goodman mean-stress correction. The sensitivity to friction was often larger than the difference between the beam and bonded models.
+
+[![Solver time versus ranking score and plate stress ratios for the beam and three bonded radii at two friction coefficients.](images/BoltedJoints/tradeoffs.png)](images/BoltedJoints/tradeoffs.png)
+
+*Figure 5. The first two panels compare solver time with scores based on peak and regional results. In the right panel, points left of 1 indicate lower plate stress than the locked solid. Filled markers use a friction coefficient of 0.2 and open markers use 0.1.*
 
 The 14.9 mm radius scored well against the locked solid, but underestimated stress near the hole by 19% in the frictional bending check. That is why I considered the direction of the error alongside the ranking score. The timing comparison covers preload and mode extraction only. The chart uses beam timing for CBUSH and the 13.3 mm timing for the narrow ring.
 
