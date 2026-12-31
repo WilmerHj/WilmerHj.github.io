@@ -124,6 +124,7 @@ nav {
   gap: 6px;
 }
 .shot {
+  align-self: start; /* frame hugs the image instead of filling the card height */
   position: relative;
   z-index: 2;
   background: #fff;

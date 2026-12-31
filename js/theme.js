@@ -1,9 +1,8 @@
 // Light/dark mode. Loaded in <head> so the theme is set before the page is drawn.
-// Follows the system setting until the visitor picks a theme with the toggle.
+// Light is the default; dark is used only after the visitor picks it with the toggle.
 (function () {
   const KEY = 'theme';
   const root = document.documentElement;
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { /* storage blocked */ }
 
@@ -18,11 +17,9 @@
     }
     document.dispatchEvent(new Event('themechange'));
   }
-  const current = () => saved === 'dark' || saved === 'light'
-    ? saved : (system.matches ? 'dark' : 'light');
+  const current = () => saved === 'dark' ? 'dark' : 'light';
 
   apply(current());
-  system.addEventListener('change', () => apply(current()));
 
   document.addEventListener('DOMContentLoaded', () => {
     apply(current());
