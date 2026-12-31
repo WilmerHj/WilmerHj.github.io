@@ -12,6 +12,17 @@ function getYoutubeId(url) {
 
 const projects = [
   {
+    slug: 'bolted-joints-open-fea',
+    title: 'Bolted joints in open-source FEA',
+    subtitle: 'How much of the plate should a simplified bolt model tie together?',
+    stack: ['CalculiX', 'Python', 'Contact Mechanics', 'Random Vibration', 'Fatigue'],
+    images: [
+      'images/BoltedJoints/contact.png',
+      'images/BoltedJoints/solid.png'
+    ],
+    contentFile: 'content/projects/bolted-joints-open-fea.md'
+  },
+  {
   slug: 'CFD-simulation-of-different-laptop-stands',
   title: 'CFD simulation of different laptop stands',
   subtitle: 'AI-assisted meshing for Ansys Fluent',
