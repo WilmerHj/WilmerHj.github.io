@@ -16,8 +16,10 @@
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
     .chip { border: 1px solid var(--line); background: #f3f4f6; border-radius: 999px;
             padding: 4px 12px; font-size: 13px; font-weight: 600; color: #374151; }
-    section.detailbox { margin-top: 26px; }
+    section.detailbox { margin-top: 26px; position: relative; overflow-x: auto; }
     section h2 { margin-top: 0; }
+    section[id] { scroll-margin-top: 120px; }
+    @media (max-width: 900px) { section[id] { scroll-margin-top: 12px; } }
     .lead { color: #374151; max-width: 85ch; }
     .note { font-size: 13px; color: var(--muted); }
     .ctl { display: grid; gap: 2px; margin-bottom: 10px; font-weight: 600; font-size: 14px; }

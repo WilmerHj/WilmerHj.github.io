@@ -11,7 +11,7 @@
 }
 html,
 body {
-  height: 100%;
+  min-height: 100%;
 }
 body {
   margin: 0;
@@ -145,6 +145,25 @@ nav {
 /* Detail */
 #detail {
   display: none;
+}
+.detailnav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 16px;
+}
+.detailnav .projnav {
+  width: auto;
+  gap: 20px;
+}
+.projnav a {
+  color: #111827;
+  font-weight: 800;
+  text-decoration: none;
+}
+.projnav a:hover {
+  text-decoration: underline;
 }
 .back {
   display: inline-block;
@@ -435,4 +454,47 @@ body.lightbox-open {
 .showcase-cta:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* YouTube embeds in the image column and in the lightbox */
+.detail-images iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  margin-bottom: 12px;
+}
+.project-lightbox-content iframe {
+  display: block;
+  width: min(1100px, 94vw, 146vh);
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+/* Keep wide content from scrolling the whole page sideways */
+.report {
+  min-width: 0;
+}
+.report pre,
+.report mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* Safety net for wide tables and inline formulas */
+#detailMD {
+  position: relative;
+  overflow-x: auto;
+}
+@media (max-width: 900px) {
+  header {
+    position: static;
+  }
+  .report {
+    width: 100%;
+  }
 }
