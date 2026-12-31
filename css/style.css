@@ -392,3 +392,47 @@ body.lightbox-open {
 .bolt-study th {
   background: #edf3fa;
 }
+
+.robot-study a:has(> img) {
+  display: block;
+  contain: inline-size;
+}
+.robot-study a > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+}
+.robot-study table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.8rem, 1.4vw, 0.94rem);
+  font-variant-numeric: tabular-nums;
+}
+.robot-study :is(th, td) {
+  padding: 0.45em 0.35em;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.robot-study :is(th, td):first-child {
+  text-align: left;
+}
+.robot-study th {
+  background: #edf3fa;
+}
+.showcase-cta {
+  display: inline-block;
+  margin: 4px 0 10px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #111827;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.showcase-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
