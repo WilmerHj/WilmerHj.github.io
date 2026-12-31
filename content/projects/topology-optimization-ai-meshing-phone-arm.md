@@ -28,10 +28,10 @@ Topology optimization in Ansys needs a linear model, which is why I made the sur
 
 1. **A nonlinear model** with rigid pins to fit the pentagon holes.
     - A remote point connecting the ends of the supporting pin gets a remote displacement of 0 in all six directions.
-    - A remote point connecting the ends of the pin that is loaded gets a remote force of 3N i negativ Y-direction.
+    - A remote point connecting the ends of the pin that is loaded gets a remote force of 3 N in the negative Y-direction.
     - The pins have frictionless contact against the beam.
     - After the solve, an APDL script exports the contact pressure in the loaded pentagon hole together with the x, y and z coordinates of each node. This gives a more realistic pressure distribution at the load than a plain surface force.
-2. **A linear surrogate model** with identlical mesh but no modeled pins.
+2. **A linear surrogate model** with identical mesh but no modeled pins.
     - In the supporting hole I used the contact status from the nonlinear model to see where the pin actually touches. Those faces get a frictionless support directly.
     - In the loading hole, the exported pressure field from the nonlinear model is imported and applied.
 
@@ -64,7 +64,7 @@ The saved optimization history shows the mass objective falling to 25.8% of its 
 *Level-set history: mass in the half model drops from 108 g to 28 g while the deflection converges on the 1 mm limit. The saved design history shows the trade-off between the mass objective and the displacement constraint.*
 
 
-I then imported the smoothed STL into Inventor and redesigned the part based of the output. An interesting observation is that the result is not an I-beam, that I expected and that also was the result when I used the "Mixable density" type optimization.
+I then imported the smoothed STL into Inventor and redesigned the part based on the output. An interesting observation is that the result is not an I-beam, that I expected and that also was the result when I used the "Mixable density" type optimization.
 
 The reconstructed CAD geometry follows the main layout of the optimization output while replacing its irregular boundaries with defined features.
 
@@ -73,7 +73,7 @@ The reconstructed CAD geometry follows the main layout of the optimization outpu
 
 ![Orthographic comparison of the smoothed topology optimization output and the reconstructed CAD geometry at the same scale.](images/PhoneArm/02-topology-to-cad.png)
 
-*The reconstructed CAD geometry follows the main layout of the optimization output while replacing its irregular boundaries with defined features.*s
+*The reconstructed CAD geometry follows the main layout of the optimization output while replacing its irregular boundaries with defined features.*
 
 
 ## Verification of the new design using AI
@@ -119,9 +119,9 @@ Ansys did not allow for further meshing when importing an external model, so I c
 | Max VM Stress | 1.9796 | 0.6929 | -1.287 | MPa | -65% |
 | Stiffness | 2.5528 | 3.0318 | 0.479 | N/mm | 19% |
 
-**Chat GPT Astra vs ChatGPT Astra**:
+**ChatGPT Astra vs Claude Opus 5.5**:
 
-|  | Surrogate Ch | Surrogate Claude Opus 5.5 | Difference | Unit | Percentage Difference |
+|  | Surrogate ChatGPT Codex Astra | Surrogate Claude Opus 5.5 | Difference | Unit | Percentage Difference |
 | --- | --- | --- | --- | --- | --- |
 | Deformation mid hole Y | -0.4938 | -0.4948 | -0.00096 | mm | 0.194% |
 | Strain Energy U | 0.3703 | 0.3711 | 0.00072 | mJ | 0.194% |

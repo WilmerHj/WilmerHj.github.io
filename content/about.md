@@ -9,7 +9,7 @@ I enjoy taking ideas from first-principles physics and turning them into working
 
 I'm especially interested in projects where theory meets implementation: deriving the model, validating it with data, and then using it to improve performance, robustness, or design decisions.
 
-This portfolio highlights that workflow through projects in balancing robots, golf trajectory modeling, arrow flight simulation, lifting design optimization, ocean sensing, thermal modeling, and railroad suspension analysis.
+This portfolio highlights that workflow through projects in bolted joint analysis, structural FEA of a wind-turbine blade, topology optimization, experimental modal analysis, robotics, ocean sensing, and thermal modeling.
 
 ---
 
@@ -24,9 +24,13 @@ This portfolio highlights that workflow through projects in balancing robots, go
 * Focus on experimental & computational engineering, signal processing, product development, and mechatronics.
 * Strong foundation in analytical, numerical, and experimental methods and technologies.
 
-**Key competencies:** CAE, FEM, Abaqus, Ansys, COMSOL, analytical/numerical/experimental modelling, MATLAB & Simulink, Python, Inventor, Nastran, Signal Processing, Mechatronics, Analogue Electronics.
+**Key competencies:** CAE, FEM, Abaqus, Ansys, Altair HyperWorks, CalculiX, COMSOL, analytical/numerical/experimental modelling, MATLAB & Simulink, Python, Inventor, Nastran, Signal Processing, Mechatronics, Analogue Electronics.
 
 ## Work Experience
+
+**Consultant** - Avalon Innovation Malmö | August 2026 - Present
+
+* Consultant within mechanical engineering and product development.
 
 **Technical Documentation Specialist** - Shape Process Automation | March 2022 - June 2026
 
@@ -53,6 +57,10 @@ This portfolio highlights that workflow through projects in balancing robots, go
 ## Research & Projects
 
 * **Master's thesis at Combitech** - numerical analysis comparing FE models of bolted joints to produce validity boundaries supporting engineers' modelling choices. [Read more](#thesis)
+* **Bolted joints in open-source FEA** - follow-up to the thesis in CalculiX, with frictional contact and mesh refinement. [Read more](#/project/bolted-joints-open-fea)
+* **Lidar-SLAM robot vacuum** - ongoing design with CAD, FEA, firmware and ROS 2; tested in simulation, not yet built. [Read more](#/project/lidar-robot-vacuum)
+* **Wind-turbine blade** - from CFD in Ansys Fluent to a structural shell model in Ansys Mechanical. [Read more](#/project/wind-turbine-blade-cfd-fea)
+* **Topology-optimized phone arm** - from nonlinear contact FEA to a redesigned, 3D-printable part. [Read more](#/project/topology-optimization-ai-meshing-phone-arm)
 * **Balancing drone robot** - mechanics and control algorithms for automated navigation in MATLAB/Simulink. [Read more](#/project/Drone1)
 * **Cooperating sorting robots** - autonomous robots navigating, balancing, and climbing in an obstacle course. [Read more](#/project/robot-challenge)
 * **Ocean sensor buoy** - water measurements transmitted via radio to a land-based hub, for emission detection and climate research. [Read more](#/project/ocean-sensor)
