@@ -109,10 +109,23 @@ Reducing friction from 0.2 to 0.1 raised the solid model's plate P95 by 5–12% 
 
 The 14.9 mm radius scored well against the locked solid, but underestimated stress near the hole by 19% in the frictional bending check. That is why I considered the direction of the error alongside the ranking score. The timing comparison covers preload and mode extraction only. The chart uses beam timing for CBUSH and the 13.0 mm timing for the narrow ring.
 
+## Does the radius rule carry over?
+
+I reran the comparison with other plate thicknesses. Before the runs I set a limit: plate P95 within **±10%** of the solid with frictional contact, in both directions and all three evaluation regions.
+
+| Plates, head side / nut side | Bonded radius | Bonded relative to frictional contact | Within limit |
+|---|---:|---:|---|
+| 8.46 / 8.46 mm (this joint) | 13.3 mm | 0.94–1.01 | Yes |
+| 4 / 4 mm | 10.7 mm | 0.88–1.05 | No, one of six values |
+| 5 / 12 mm | 11.3 mm | 1.07–1.23 | No |
+| 12 / 5 mm | 15.4 mm | 0.63–0.86 | No |
+
+With the thick plate under the head, the rule gave up to **37% too low stress**, which is the unsafe direction. A radius based on the mean plate thickness also failed when I tested it on 6 and 14 mm plates. I ran these joints on one mesh each, so their convergence is untested.
+
 ## Which model would I use?
 
-For screening plate stresses in this joint, I would use the 13.0 mm bonded area. For bolt forces, I would keep a beam or spring connector. For local stress under the bolt head, I would model the fillet explicitly and allow frictional contact during loading.
+For screening plate stresses in this joint, I would use the 13.0 mm bonded area. For other or unequal plate thicknesses, I would use a solid with frictional contact. I have not tested other bolt sizes or preloads. For bolt forces, I would keep a beam or spring connector. For local stress under the bolt head, I would model the fillet explicitly and allow frictional contact during loading.
 
-The solid model reproduced four measured free-free natural frequencies within 0.6%. Local stresses and fatigue life remain simulation estimates. The fine mesh predicted an elastic preload stress of 1,393 MPa at the fillet against a yield strength of 940 MPa, making the fatigue prediction highly sensitive to the assumed mean stress. I would test the radius rule on other joint sizes before applying it more broadly.
+The solid model reproduced five measured free-free natural frequencies within 0.8%. One of these modes bends the plates sideways, so I used a full model for it. Local stresses and fatigue life remain simulation estimates. The fine mesh predicted an elastic preload stress of 1,393 MPa at the fillet against a yield strength of 940 MPa, making the fatigue prediction highly sensitive to the assumed mean stress.
 
 </div>
