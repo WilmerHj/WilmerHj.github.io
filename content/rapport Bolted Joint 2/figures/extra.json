@@ -1,0 +1,300 @@
+{
+ "cases": {
+  "NASA transverse": {
+   "probe_xyz": [
+    -8.74,
+    6.23,
+    14.85
+   ],
+   "Solid": {
+    "p95": 1.214737704607752,
+    "probe_rms": 1.2147224566527246,
+    "share_below_60Hz": 0.0007346139022333014,
+    "share_above_1400Hz": 0.895868349662017,
+    "life_ratio_steinberg_dirlik_p95": 0.8923099526949992,
+    "life_ratio_steinberg_dirlik_range": [
+     0.4689859856640855,
+     0.9231068492049838
+    ]
+   },
+   "Beam": {
+    "p95": 1.3103977016186286,
+    "probe_rms": 1.1571914692822627,
+    "share_below_60Hz": 0.0007745536665789728,
+    "share_above_1400Hz": 0.8953181387138032,
+    "life_ratio_steinberg_dirlik_p95": 0.8923153463499749,
+    "life_ratio_steinberg_dirlik_range": [
+     0.4217651915212509,
+     0.9103666126188001
+    ]
+   },
+   "CBUSH": {
+    "p95": 1.3140576211721025,
+    "probe_rms": 1.160086264132915,
+    "share_below_60Hz": 0.000773942815336769,
+    "share_above_1400Hz": 0.8954849198281721,
+    "life_ratio_steinberg_dirlik_p95": 0.8901509941067204,
+    "life_ratio_steinberg_dirlik_range": [
+     0.47213864305189185,
+     0.9099363364818135
+    ]
+   },
+   "Bonded, 13.0 mm cone": {
+    "p95": 1.3444814262806577,
+    "probe_rms": 1.1943238233978686,
+    "share_below_60Hz": 0.0007385834001876998,
+    "share_above_1400Hz": 0.8984806244205638,
+    "life_ratio_steinberg_dirlik_p95": 0.8942378206342497,
+    "life_ratio_steinberg_dirlik_range": [
+     0.37557689947572004,
+     0.9081216977672196
+    ]
+   },
+   "Bonded, 14.9 mm cone": {
+    "p95": 1.1529040630164693,
+    "probe_rms": 1.1712789204831318,
+    "share_below_60Hz": 0.0007501169928789746,
+    "share_above_1400Hz": 0.8965859603329125,
+    "life_ratio_steinberg_dirlik_p95": 0.884648346943379,
+    "life_ratio_steinberg_dirlik_range": [
+     0.3553467114548041,
+     0.9027896217515435
+    ]
+   },
+   "Bonded, 7.5 mm ring": {
+    "p95": 2.419607688423241,
+    "probe_rms": 1.23389728812548,
+    "share_below_60Hz": 0.000675834159253408,
+    "share_above_1400Hz": 0.9104741419232678,
+    "life_ratio_steinberg_dirlik_p95": 0.8999175846255779,
+    "life_ratio_steinberg_dirlik_range": [
+     0.4174903847700115,
+     0.9106971550484015
+    ]
+   }
+  },
+  "NASA axial": {
+   "probe_xyz": [
+    -12.0,
+    2.94,
+    0.0
+   ],
+   "Solid": {
+    "p95": 6.840017951402784,
+    "probe_rms": 6.840689887933565,
+    "share_below_60Hz": 0.06398041570490838,
+    "share_above_1400Hz": 0.0015887435078089096,
+    "life_ratio_steinberg_dirlik_p95": 0.7355863342935027,
+    "life_ratio_steinberg_dirlik_range": [
+     0.37678194410743343,
+     0.7784542100064508
+    ]
+   },
+   "Beam": {
+    "p95": 6.927043790587403,
+    "probe_rms": 7.235423714670662,
+    "share_below_60Hz": 0.07096623022034856,
+    "share_above_1400Hz": 0.0015904995860174242,
+    "life_ratio_steinberg_dirlik_p95": 0.7355684415964263,
+    "life_ratio_steinberg_dirlik_range": [
+     0.40815307896986186,
+     0.8341857946858298
+    ]
+   },
+   "CBUSH": {
+    "p95": 6.926416263782583,
+    "probe_rms": 7.235894089781032,
+    "share_below_60Hz": 0.07097101648004704,
+    "share_above_1400Hz": 0.0015902607676956393,
+    "life_ratio_steinberg_dirlik_p95": 0.7352238917109751,
+    "life_ratio_steinberg_dirlik_range": [
+     0.4077548645535812,
+     0.84179348448276
+    ]
+   },
+   "Bonded, 13.0 mm cone": {
+    "p95": 7.3030135955149245,
+    "probe_rms": 6.587064673312813,
+    "share_below_60Hz": 0.07125365444274227,
+    "share_above_1400Hz": 0.0015654695252045325,
+    "life_ratio_steinberg_dirlik_p95": 0.7350428925523567,
+    "life_ratio_steinberg_dirlik_range": [
+     0.393515500069783,
+     0.7701731492367205
+    ]
+   },
+   "Bonded, 14.9 mm cone": {
+    "p95": 6.6525485333876135,
+    "probe_rms": 6.070010615728971,
+    "share_below_60Hz": 0.07284352249825776,
+    "share_above_1400Hz": 0.0015884193673388891,
+    "life_ratio_steinberg_dirlik_p95": 0.734395377769544,
+    "life_ratio_steinberg_dirlik_range": [
+     0.39311358371902744,
+     0.7677591904476635
+    ]
+   },
+   "Bonded, 7.5 mm ring": {
+    "p95": 10.170716425525537,
+    "probe_rms": 6.92579320642235,
+    "share_below_60Hz": 0.06485075875784477,
+    "share_above_1400Hz": 0.0013557910127691697,
+    "life_ratio_steinberg_dirlik_p95": 0.7431767929237127,
+    "life_ratio_steinberg_dirlik_range": [
+     0.373388907095732,
+     0.7758589158943597
+    ]
+   }
+  },
+  "T43A transverse": {
+   "probe_xyz": [
+    -9.97,
+    9.07,
+    4.13
+   ],
+   "Solid": {
+    "p95": 0.43360823336670706,
+    "probe_rms": 0.4336592278113326,
+    "share_below_60Hz": 0.06339725587939839,
+    "share_above_1400Hz": 0.7705241236235667,
+    "life_ratio_steinberg_dirlik_p95": 0.7347697828642036,
+    "life_ratio_steinberg_dirlik_range": [
+     0.11820815959681008,
+     0.8725705387583407
+    ]
+   },
+   "Beam": {
+    "p95": 0.46709585075018417,
+    "probe_rms": 0.49828408428893844,
+    "share_below_60Hz": 0.06540286880208374,
+    "share_above_1400Hz": 0.7682548119391275,
+    "life_ratio_steinberg_dirlik_p95": 0.7273534548623154,
+    "life_ratio_steinberg_dirlik_range": [
+     0.1209516934627989,
+     0.8537699598282059
+    ]
+   },
+   "CBUSH": {
+    "p95": 0.46781114249005173,
+    "probe_rms": 0.5000895153073562,
+    "share_below_60Hz": 0.06502534564374174,
+    "share_above_1400Hz": 0.7687387575609116,
+    "life_ratio_steinberg_dirlik_p95": 0.7261382649073791,
+    "life_ratio_steinberg_dirlik_range": [
+     0.11576664459188811,
+     0.8537871343203738
+    ]
+   },
+   "Bonded, 13.0 mm cone": {
+    "p95": 0.476871335402059,
+    "probe_rms": 0.5075432294590174,
+    "share_below_60Hz": 0.06630727262429408,
+    "share_above_1400Hz": 0.7690468293670231,
+    "life_ratio_steinberg_dirlik_p95": 0.7440047581991827,
+    "life_ratio_steinberg_dirlik_range": [
+     0.12155102768698434,
+     0.847118255742759
+    ]
+   },
+   "Bonded, 14.9 mm cone": {
+    "p95": 0.41034082576579733,
+    "probe_rms": 0.40526190122648875,
+    "share_below_60Hz": 0.0672786918748177,
+    "share_above_1400Hz": 0.7665471053558375,
+    "life_ratio_steinberg_dirlik_p95": 0.7345251867765891,
+    "life_ratio_steinberg_dirlik_range": [
+     0.11506764262041318,
+     0.8449921582683909
+    ]
+   },
+   "Bonded, 7.5 mm ring": {
+    "p95": 0.8472485055805683,
+    "probe_rms": 1.100279854993662,
+    "share_below_60Hz": 0.05476977237066375,
+    "share_above_1400Hz": 0.7887878299032083,
+    "life_ratio_steinberg_dirlik_p95": 0.7770972545901108,
+    "life_ratio_steinberg_dirlik_range": [
+     0.12635813212062688,
+     0.8692543102233956
+    ]
+   }
+  },
+  "T43A axial": {
+   "probe_xyz": [
+    -12.49,
+    3.22,
+    2.48
+   ],
+   "Solid": {
+    "p95": 8.763959693188601,
+    "probe_rms": 8.763668394267267,
+    "share_below_60Hz": 0.80947693876976,
+    "share_above_1400Hz": 0.00010197483464058354,
+    "life_ratio_steinberg_dirlik_p95": 0.5300467306249868,
+    "life_ratio_steinberg_dirlik_range": [
+     0.2218916892479298,
+     0.5598977934642867
+    ]
+   },
+   "Beam": {
+    "p95": 8.98488725687486,
+    "probe_rms": 9.103887807940923,
+    "share_below_60Hz": 0.8148613440654335,
+    "share_above_1400Hz": 9.976758575602762e-05,
+    "life_ratio_steinberg_dirlik_p95": 0.5268847032496308,
+    "life_ratio_steinberg_dirlik_range": [
+     0.20809400379067308,
+     0.588133864593228
+    ]
+   },
+   "CBUSH": {
+    "p95": 8.984594355942209,
+    "probe_rms": 9.10457077967938,
+    "share_below_60Hz": 0.8148702921982852,
+    "share_above_1400Hz": 9.975808012574472e-05,
+    "life_ratio_steinberg_dirlik_p95": 0.5269679809241454,
+    "life_ratio_steinberg_dirlik_range": [
+     0.20859844480022421,
+     0.5894130697681021
+    ]
+   },
+   "Bonded, 13.0 mm cone": {
+    "p95": 9.23727117216653,
+    "probe_rms": 8.629709737812222,
+    "share_below_60Hz": 0.8168865241951336,
+    "share_above_1400Hz": 9.672876707345068e-05,
+    "life_ratio_steinberg_dirlik_p95": 0.5345933211986666,
+    "life_ratio_steinberg_dirlik_range": [
+     0.2341035322602821,
+     0.5494906344389392
+    ]
+   },
+   "Bonded, 14.9 mm cone": {
+    "p95": 8.691911644063413,
+    "probe_rms": 8.215534107608123,
+    "share_below_60Hz": 0.817691559660684,
+    "share_above_1400Hz": 9.739507247985557e-05,
+    "life_ratio_steinberg_dirlik_p95": 0.5270739028237735,
+    "life_ratio_steinberg_dirlik_range": [
+     0.24124115805723123,
+     0.5459041254090556
+    ]
+   },
+   "Bonded, 7.5 mm ring": {
+    "p95": 13.157322923659255,
+    "probe_rms": 8.43451257357171,
+    "share_below_60Hz": 0.8176613849302256,
+    "share_above_1400Hz": 8.444377271155101e-05,
+    "life_ratio_steinberg_dirlik_p95": 0.5305943818193023,
+    "life_ratio_steinberg_dirlik_range": [
+     0.2507343825067985,
+     0.5580958968768391
+    ]
+   }
+  }
+ },
+ "input_grms": {
+  "NASA": 6.784238153232942,
+  "T43A": 3.5330381366321415
+ }
+}
