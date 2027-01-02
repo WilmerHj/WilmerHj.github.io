@@ -1857,7 +1857,7 @@ Two limitations apply to Table [5.6](#tab-contact). It covers axial vibration on
 | Bonded 14.9 mm cone / real (fine) | 0.84 | 0.84 | 0.85 |
 | Bonded 7.5 mm ring / real (fine) | 2.25 | 2.01 | 1.73 |
 
-The order is the same as for axial vibration: the 13.0 mm cone is closest to real contact. From the medium to the fine mesh the real-contact result changes by -1.4, -3.2, and -5.5 %, so it misses the 5 % target within 18 mm, and it does not change monotonically. The underestimate from freezing the contact shrinks with refinement and has not converged. The check covers one mode, one load cycle, and no base acceleration. At the lower T43A level the frozen-to-real ratio on the coarse mesh was the same.
+The main result is the same as for axial vibration: the 13.0 mm cone is closest to real contact. The frozen solid and the 14.9 mm cone swap places on the fine mesh. From the medium to the fine mesh the real-contact result changes by -1.4, -3.2, and -5.5 %, so it misses the 5 % target within 18 mm, and it does not change monotonically. The underestimate from freezing the contact shrinks with refinement and has not converged. The check covers one mode, one load cycle, and no base acceleration. At the lower T43A level the frozen-to-real ratio on the coarse mesh was the same.
 
 **Sensitivity to the bonded radius.** On the fine mesh, a ring boundary was placed at the requested radius, and five radii were compared with real contact.
 
