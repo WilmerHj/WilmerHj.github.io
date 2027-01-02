@@ -2,7 +2,7 @@
 
 # Guidelines for Resource Efficient Finite Element Analysis of Bolted Joints under Random Vibration Fatigue
 
-**Revised version, December 2026**
+**Revised version, January 2027**
 
 Based on the master's thesis by Wilmer Hjulström, Blekinge Institute of Technology, May 2026 \[[51](#ref-51)\].
 
@@ -192,7 +192,7 @@ To support the main research question, the study considers three sub-questions:
 
 3. How should computational cost and predictive accuracy be compared in a practical engineering workflow?
 
-Sub-questions 1 and 2 are addressed through the phenomenon-method matrix (Table [5.13](#tab-phenomenaMethodMatrix)) and the numerical comparison in Chapter [5](#chp-results). Sub-question 3 is addressed by comparing the signed stress deviation of each model with its solver time. The Ranking Index and the efficiency ratio of the original thesis are recomputed and assessed in Sections [5.5](#sec-Tornado) and [5.6](#sec-EfficiencyMetric).
+Sub-questions 1 and 2 are addressed through the phenomenon-method matrix (Table [5.16](#tab-phenomenaMethodMatrix)) and the numerical comparison in Chapter [5](#chp-results). Sub-question 3 is addressed by comparing the signed stress deviation of each model with its solver time. The Ranking Index and the efficiency ratio of the original thesis are recomputed and assessed in Sections [5.5](#sec-Tornado) and [5.6](#sec-EfficiencyMetric).
 
 Here *cost* refers strictly to the computational cost of the FE simulation. Preprocessing and meshing are excluded, and the formal cost metric is defined in Section [4.9](#sec-costMetric).
 
@@ -236,7 +236,7 @@ The main limitation is that the comparison is strongest in the clamped members, 
 
 This thesis delivers two decision aids for FEA of bolted joints under random-vibration fatigue:
 
-1. A phenomenon-method matrix (Table [5.13](#tab-phenomenaMethodMatrix)) linking the physical phenomena and response quantities of bolted joints under random vibration to the FE representations that can capture them.
+1. A phenomenon-method matrix (Table [5.16](#tab-phenomenaMethodMatrix)) linking the physical phenomena and response quantities of bolted joints under random vibration to the FE representations that can capture them.
 
 2. A decision flowchart (Figure [5.7](#fig-decisionTree)) that walks an engineer from the engineering question to a recommended model type and analysis setup.
 
@@ -517,7 +517,7 @@ When a bolted joint is subjected to vibration, several interacting physical phen
 
 For each phenomenon, four questions are useful: *1) What is the phenomenon?*, *2) What does the phenomenon cause?*, *3) How can it be modeled in FEA?*, and *4) when can it be handled analytically rather than in FEA?*.
 
-The capability of the four FE-modeling methods in this thesis (bonded, CBUSH, beam, threadless solid), together with the fully threaded solid, to capture each phenomenon is summarised in the phenomenon-method matrix in Table [5.13](#tab-phenomenaMethodMatrix).
+The capability of the four FE-modeling methods in this thesis (bonded, CBUSH, beam, threadless solid), together with the fully threaded solid, to capture each phenomenon is summarised in the phenomenon-method matrix in Table [5.16](#tab-phenomenaMethodMatrix).
 
 The eight phenomena are presented in an order that reflects their causal tendencies. First is slipping, because it acts as a gatekeeper for several other phenomena. Second are slip-dependent phenomena such as stage-2 self-loosening and hole elongation. Third is independent mechanisms such as embedding, bolt bending, torsion, and stress concentration. Last is the final cumulative outcome, fatigue failure.
 
@@ -1252,7 +1252,7 @@ The thesis reduces this gap in two ways. First, it constructs a phenomenon-metho
 
 ## Chapter 4. Method
 
-The method combines a qualitative, literature-based capability map with a quantitative, comparative finite-element benchmark. The capability map identifies which physical phenomena in bolted joints under random vibration require which analysis type and model fidelity. The benchmark evaluates several bolt modeling strategies against each other with respect to fatigue-relevant response and computational cost in one single-bolt joint. Both are used to support the phenomenon-method matrix (Table [5.13](#tab-phenomenaMethodMatrix)) and the decision flowchart (Figure [5.7](#fig-decisionTree)).
+The method combines a qualitative, literature-based capability map with a quantitative, comparative finite-element benchmark. The capability map identifies which physical phenomena in bolted joints under random vibration require which analysis type and model fidelity. The benchmark evaluates several bolt modeling strategies against each other with respect to fatigue-relevant response and computational cost in one single-bolt joint. Both are used to support the phenomenon-method matrix (Table [5.16](#tab-phenomenaMethodMatrix)) and the decision flowchart (Figure [5.7](#fig-decisionTree)).
 
 The method is designed to answer the research question:
 
@@ -1377,7 +1377,7 @@ r_c = \frac{d_w}{2} + (t_{plate} + t_{washer})\tan 30^\circ = 7.5 + (8.46+1.6)\c
 \tag{4.1}
 $$
 
-The computed model bonds whole element faces only, and the meshes have a ring boundary at 13.0 mm. Unless stated otherwise, the results for this cone are therefore for a radius of 13.0 mm. In a later sensitivity study on the fine mesh, with a ring boundary placed at the requested radius, 12.0, 12.6, 13.0, 13.3 and 14.0 mm were compared with frictional contact. Radii from 12.6 to 13.3 mm stayed within ±10 % in the 95th-percentile plate stress for both loading directions and all three evaluation radii, while 12.0 and 14.0 mm did not. The computed 13.3 mm gave 2–8.5 % lower stress than frictional contact. Starting instead from the nut, with bearing radius 10 mm and no washer, gives $10 + 8.46\cdot0.577 = 14.9$ mm. Both were tested. The third variant is a ring out to 7.5 mm, which is the area that was bonded in the original thesis. The solid's own closed contact area corresponds to a radius of 13.5 mm with $\mu = 0.2$ and 12.7 mm with $\mu = 0.1$.
+The computed model bonds whole element faces only, and the meshes have a ring boundary at 13.0 mm. Unless stated otherwise, the results for this cone are therefore for a radius of 13.0 mm. In a later sensitivity study on the fine mesh, with a ring boundary placed at the requested radius, 12.0, 12.6, 13.0, 13.3 and 14.0 mm were compared with frictional contact. Radii from 12.6 to 13.3 mm stayed within ±10 % in the 95th-percentile plate stress for both loading directions and all three evaluation radii, while 12.0 and 14.0 mm did not. The computed 13.3 mm gave 2–8.5 % lower stress than frictional contact. Starting instead from the nut, with bearing radius 10 mm and no washer, gives $10 + 8.46\cdot0.577 = 14.9$ mm (the mesh ties whole element faces out to 14.85 mm; referred to as the 14.9 mm cone below). Both were tested. The third variant is a ring out to 7.5 mm, which is the area that was bonded in the original thesis. The solid's own closed contact area corresponds to a radius of 13.5 mm with $\mu = 0.2$ and 12.7 mm with $\mu = 0.1$.
 
 **Model with real radii.** The reference model has sharp edges. A separate solid model was made for the bolt fillet and the contact edges. It has the 1.0 mm under-head fillet of the original CAD model and small rounded edges on the washer, nut, and hole (assumed 0.3 mm, with 0.6 mm as a check, and 0.2 mm where the head and the washer meet). In this model, the vibration load was applied both with frozen contact and with real frictional contact. Figure [4.3](#fig-mesh) shows both meshes.
 
@@ -1842,9 +1842,13 @@ The solid with real radii was loaded with the same bending moment ($3\sigma$ of 
 
 - The plate result does not depend on how the preload is divided. On the coarsest mesh with real radii, ten increments instead of one changed P95 by at most 0.04 % (Appendix [G](#app-solver)). The washer inner edge changed by 13 %.
 
-Two limitations apply to Table [5.6](#tab-contact). It covers axial vibration only. The frozen reference solid lacks the small edge radii that the real-contact model has, so part of the difference may come from the geometry.
+Two limitations apply to Table [5.6](#tab-contact). It covers axial vibration only. The frozen reference solid lacks the small edge radii that the real-contact model has, so part of the difference may come from the geometry. On the coarsest mesh with the same edge radii in both contact states, the frozen-to-real ratio was 0.72, 0.78, and 0.89 (Appendix [G.3](#s-G-3)), so the underestimate does not disappear when the geometry matches.
 
-**Transverse vibration.** The longitudinal mode at about 1,850 Hz carries 97 % of the shear force over the joint under the NASA profile. Its inertia forces, scaled to $3\sigma$, were applied statically in both directions to the solid with real and with frozen contact, on the coarse, medium, and fine meshes. These meshes have no edge radii.
+**Transverse vibration.** The longitudinal mode at about 1,850 Hz carries 97 % of the shear force over the joint under the NASA profile. Its inertia forces, scaled to $3\sigma$, were applied statically in both directions to the solid with real and with frozen contact, on the coarse, medium, and fine meshes. These meshes have no edge radii (Table [5.7](#tab-transverse)).
+
+<a id="tab-transverse"></a>
+
+**Table 5.7.** P95 of the plate stress amplitude relative to real contact, NASA transverse.
 
 | P95 of the plate stress amplitude, NASA transverse | r ≤ 12.2 mm | r ≤ 15 mm | r ≤ 18 mm |
 |---| ---: | ---: | ---: |
@@ -1859,7 +1863,11 @@ Two limitations apply to Table [5.6](#tab-contact). It covers axial vibration on
 
 The order is the same as for axial vibration: the 13.0 mm cone is closest to real contact. From the medium to the fine mesh the real-contact result changes by -1.4, -3.2, and -5.5 %, so it misses the 5 % target within 18 mm, and it does not change monotonically. The underestimate from freezing the contact shrinks with refinement and has not converged. The check covers one mode, one load cycle, and no base acceleration. At the lower T43A level the frozen-to-real ratio on the coarse mesh was the same.
 
-**Sensitivity to the bonded radius.** On the fine mesh, a ring boundary was placed at the requested radius, and five radii were compared with real contact.
+**Sensitivity to the bonded radius.** On the fine mesh, a ring boundary was placed at the requested radius, and five radii were compared with real contact (Table [5.8](#tab-radius-sens)).
+
+<a id="tab-radius-sens"></a>
+
+**Table 5.8.** Sensitivity of the plate stress (P95 relative to real contact) to the bonded radius on the fine mesh.
 
 | Bonded radius [mm] | Bonded / real, axial (r ≤ 12.2 / 15 / 18 mm) | Bonded / real, transverse |
 |---:|---|---|
@@ -1881,7 +1889,11 @@ The maximum nodal stress is located at the edge of the frozen contact. In the re
 
 #### 5.3.3 Does the cone rule hold for other plate thicknesses?
 
-The bonded radius from Equation [4.1](#eq-cone) was tested on four joints where only the plate thicknesses differ, with the studied joint rerun as a control. The limit was set before the runs: the P95 plate stress of the bonded model within ±10 % of the solid with real frictional contact, for axial and transverse vibration and all three evaluation radii. These runs use the medium mesh, and the bending moment is scaled with the square of the thinnest plate thickness.
+The bonded radius from Equation [4.1](#eq-cone) was tested on four joints where only the plate thicknesses differ, with the studied joint rerun as a control. The limit was set before the runs: the P95 plate stress of the bonded model within ±10 % of the solid with real frictional contact, for axial and transverse vibration and all three evaluation radii. These runs use the medium mesh, and the bending moment is scaled with the square of the thinnest plate thickness (Table [5.9](#tab-thicknesses)).
+
+<a id="tab-thicknesses"></a>
+
+**Table 5.9.** Cone-rule test on other plate thicknesses, medium mesh (preset limit: 0.90–1.10 in all six measures).
 
 | Plates, head side / nut side [mm] | Radius [mm] | Bonded / real, axial (r ≤ 12.2 / 15 / 18 mm) | Bonded / real, transverse | Within limit |
 |---|---:|---|---|---|
@@ -1911,7 +1923,7 @@ Figure [5.5](#fig-steinberg) compares the two methods node by node.
 
 <a id="tab-steinberg"></a>
 
-**Table 5.7.** Steinberg life divided by Dirlik life in the clamped members.
+**Table 5.10.** Steinberg life divided by Dirlik life in the clamped members.
 
 | Load case | Solid, life at damage P95 | All models, life at damage P95 | Solid, range over nodes |
 |---| ---: | ---: | ---: |
@@ -1928,11 +1940,11 @@ The original thesis explained the difference between the profiles by calling NAS
 
 ### 5.5 Ranking Index, cost and efficiency results
 
-The Ranking Index was recomputed with the four weight scenarios of the original thesis (Table [5.8](#tab-RI-weight-compare)), for both friction values. The results per load case are given in Appendix [B](#app-RI-tables).
+The Ranking Index was recomputed with the four weight scenarios of the original thesis (Table [5.11](#tab-RI-weight-compare)), for both friction values. The results per load case are given in Appendix [B](#app-RI-tables).
 
 <a id="tab-RI-weight-compare"></a>
 
-**Table 5.8.** Weight scenarios for the sensitivity check.
+**Table 5.11.** Weight scenarios for the sensitivity check.
 
 | Scenario | Life | Max RMS (robust: P95, r ≤ 12.2 mm) | P95 RMS |
 |---|---:|---:|---:|
@@ -1947,7 +1959,7 @@ The Ranking Index was recomputed with the four weight scenarios of the original 
 
 <a id="tab-RI"></a>
 
-**Table 5.9.** Ranking Index, mean over four load cases with fatigue-first weights and $\mu = 0.2$. The span in parentheses covers all weight scenarios and both friction values.
+**Table 5.12.** Ranking Index, mean over four load cases with fatigue-first weights and $\mu = 0.2$. The span in parentheses covers all weight scenarios and both friction values.
 
 | Model | RI, peak measures | RI, robust measures |
 |---| ---: | ---: |
@@ -1974,7 +1986,7 @@ The index therefore does not settle which of the reasonable models is best. The 
 
 <a id="tab-WC-CPU"></a>
 
-**Table 5.10.** Solver time for preload plus modal step on the fine mesh, 8 threads.
+**Table 5.13.** Solver time for preload plus modal step on the fine mesh, 8 threads.
 
 | Model | Wall-clock [s] | CPU [s] | Wall-clock, solid = 100 | CPU, solid = 100 |
 |---| ---: | ---: | ---: | ---: |
@@ -1989,17 +2001,17 @@ The CBUSH model uses the same preload solution as the beam and differs from it o
 
 The contact iterations in the preload step dominate the cost. The beam and CBUSH models still have friction contact between the plates, washer, and nut, and save only 22 % of the time. The bonded models are linear and take about 9 % of the solid's time.
 
-These times are for CalculiX 2.23 with the SPOOLES equation solver. With CalculiX 2.24 and PARDISO, the preload step was 3-5 times faster on the same computer with 8 threads (Appendix [G](#app-solver)). The times in Table [5.10](#tab-WC-CPU) were not measured again, so the relative costs may change with the solver.
+These times are for CalculiX 2.23 with the SPOOLES equation solver. With CalculiX 2.24 and PARDISO, the preload step was 3-5 times faster on the same computer with 8 threads (Appendix [G](#app-solver)). The times in Table [5.13](#tab-WC-CPU) were not measured again, so the relative costs may change with the solver.
 
 <a id="sec-EfficiencyMetric"></a>
 
 ### 5.6 Efficiency Metric
 
-The efficiency ratio $\eta = RI/C$ is given in Table [5.11](#tab-eta).
+The efficiency ratio $\eta = RI/C$ is given in Table [5.14](#tab-eta).
 
 <a id="tab-eta"></a>
 
-**Table 5.11.** Cost and efficiency ratio.
+**Table 5.14.** Cost and efficiency ratio.
 
 | Model | Cost $C$ | $\eta$, peak measures | $\eta$, robust measures |
 |---| ---: | ---: | ---: |
@@ -2018,11 +2030,11 @@ A better procedure is to first decide which deviation is acceptable for the ques
 
 ### 5.7 Designing the Guidelines
 
-The guidelines are meant to help an engineer choose a model before any simulation is run. Table [5.12](#tab-catalog) maps each phenomenon to the cheapest type of analysis that can treat it.
+The guidelines are meant to help an engineer choose a model before any simulation is run. Table [5.15](#tab-catalog) maps each phenomenon to the cheapest type of analysis that can treat it.
 
 <a id="tab-catalog"></a>
 
-**Table 5.12.** Catalog of the analysis needed for different phenomena.
+**Table 5.15.** Catalog of the analysis needed for different phenomena.
 
 | Analytical, no FEA geometry needed | Linear vibration analysis around the preloaded state | Nonlinear analysis with real contact |
 |---|---|---|
@@ -2079,13 +2091,13 @@ The deviations between the models are largest near the natural frequencies, wher
 
 ### 5.8 The Guidelines
 
-The guidelines consist of a phenomenon-method matrix (Table [5.13](#tab-phenomenaMethodMatrix)), a decision flowchart (Figure [5.7](#fig-decisionTree)), and a table of recommendations with their numerical support (Table [5.14](#tab-recommendation)).
+The guidelines consist of a phenomenon-method matrix (Table [5.16](#tab-phenomenaMethodMatrix)), a decision flowchart (Figure [5.7](#fig-decisionTree)), and a table of recommendations with their numerical support (Table [5.17](#tab-recommendation)).
 
 The matrix is based on theory and literature. The simulations support the rows on clamped-member stress and under-head fillet stress. The other rows have not been tested here.
 
 <a id="tab-phenomenaMethodMatrix"></a>
 
-**Table 5.13.** Phenomenon-method matrix.
+**Table 5.16.** Phenomenon-method matrix.
 
 | Phenomenon / quantity | Bonded | Beam | CBUSH | Threadless solid | Threaded solid |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -2111,7 +2123,7 @@ A dot means that the model can represent the phenomenon, under the condition in 
 
 <a id="tab-recommendation"></a>
 
-**Table 5.14.** Recommended models for the studied joint.
+**Table 5.17.** Recommended models for the studied joint.
 
 | Question | Use | Deviation of the plate stress from the solid (frozen), both friction values | From real contact, axial | Solver time relative to the solid |
 |---|---|---|---|---:|
@@ -2269,7 +2281,7 @@ The index is useful as a summary within one benchmark. The signed deviation from
 
 ### 7.1 Conclusions
 
-The research question was how guidelines for finite element modeling of bolted joints can be defined to optimize accuracy per cost. The results show that such guidelines can be formulated as a phenomenon-method matrix (Table [5.13](#tab-phenomenaMethodMatrix)) and a decision flowchart (Figure [5.7](#fig-decisionTree)). The hypothesis is supported within the scope of one joint, with an important addition: the guidelines must also state how the clamped area is modeled and how the result is evaluated. Without that, the same model type can give a small or a very large error.
+The research question was how guidelines for finite element modeling of bolted joints can be defined to optimize accuracy per cost. The results show that such guidelines can be formulated as a phenomenon-method matrix (Table [5.16](#tab-phenomenaMethodMatrix)) and a decision flowchart (Figure [5.7](#fig-decisionTree)). The hypothesis is supported within the scope of one joint, with an important addition: the guidelines must also state how the clamped area is modeled and how the result is evaluated. Without that, the same model type can give a small or a very large error.
 
 The sub-questions are answered as follows:
 
@@ -2482,7 +2494,7 @@ A stress error is amplified in the life. With the SN exponent $m = 4$, 10 % too 
 | Natural frequencies up to 2000 Hz, medium to fine mesh | 1 % | at most 0.39 % |
 | Slip at $3\sigma$ | below 1 | at most 0.08 |
 
-The ratio between the beam and the solid in the transverse cases was still decreasing with refinement (1.20 / 1.16 / 1.08 for NASA). The true difference may therefore be smaller than 8 %. The two cones and the ring were only run on the fine mesh in that study. The 13.0 mm cone was later run on all three meshes: from the medium to the fine mesh its P95 within 18 mm changed by -4.3 % (NASA transverse), -1.2 % (NASA axial), -4.4 % (T43A transverse), and -1.2 % (T43A axial), within the 5 % limit but not monotonically. The 14.9 mm cone and the ring have still only been run on the fine mesh.
+The ratio between the beam and the solid in the transverse cases was still decreasing with refinement (1.20 / 1.16 / 1.08 for NASA). The true difference may therefore be smaller than 8 %. The two cones and the ring were only run on the fine mesh in that study. The 13.0 mm cone was later run on all three meshes: from the medium to the fine mesh its P95 within 18 mm changed by -4.3 % (NASA transverse), -1.2 % (NASA axial), -4.4 % (T43A transverse), and -1.2 % (T43A axial), within the 5 % limit but not monotonically. Fatigue life at the P95 of the damage rate is more sensitive to the mesh, changing by up to 19 % from the medium to the fine mesh across the models that passed the 5 % stress limit (+19 % for the 13.0 mm cone transversely, +18 % for beam and CBUSH, and −15 % for the solid). The 14.9 mm cone and the ring have still only been run on the fine mesh.
 
 **Model with real radii.** The element size at the edges was 0.12, 0.07, and 0.04 mm, and in the fillet 0.25, 0.167, and 0.11 mm. The finest mesh had 111 735 nodes. The background mesh was the same in all three. The results are given in Figure [5.2](#fig-fillet) and Table [5.3](#tab-fillet). From the medium to the fine mesh, the fillet stress changed by 0.5 % for the preload and by −2 % for the vibration load with real contact. The washer inner edge and the hole edge changed by 11-19 % and are not settled. They also depend on the number of increments in the preload step (Appendix [G](#app-solver)).
 
@@ -2779,7 +2791,7 @@ $$
 - If $D_A \le 3\cdot d_h$ and $l_k \le d_h$
 
 $$
-Q = \sqrt{ (d_h/d)^2 - 1 + [(D_A/d_h)^2 \cdot (1 + l_k/(10d_h)]^2 / 200 }
+Q = \sqrt{ (d_h/d)^2 - 1 + [(D_A/d_h)^2 \cdot (1 + l_k/(10d_h))]^2 / 200 }
 \tag{C.16}
 $$
 
@@ -2802,7 +2814,7 @@ Q = \max(Q_{Bickford}, d_h/d)
 \tag{C.19}
 $$
 
-Just as for the VDI 2230, the bolt is divided into different sections, and the axial compliance of the bolt itself is computed in the same way. The difference lies in how the area of each section $A_i$ is calculated.
+Just as for the VDI 2230 cone model, the clamped members are divided into layers, and their axial compliance is computed in the same way. The difference lies in how the effective area of each layer $A_i$ is calculated.
 
 Under the assumption that the inner diameter is $q_id$ and the outer diameter is $Qd$, the layer area $A_i$ can be computed by Equation [C.20](#eq-Ai-sand)
 
@@ -2813,12 +2825,12 @@ A_i = \frac{\pi}{4}\left[ (Qd)^2 - (q_id)^2 \right] = \frac{\pi \cdot d^2\cdot (
 \tag{C.20}
 $$
 
-Using this definition of area , Equation [C.21](#eq-Sandia-Axial-clamped) can be derived from Equation [C.10](#eq-delta-i) that was used for the VDI 2230:
+Using this definition of area, Equation [C.21](#eq-Sandia-Axial-clamped) can be derived from Equation [C.10](#eq-delta-i) that was used for the VDI 2230:
 
 <a id="eq-Sandia-Axial-clamped"></a>
 
 $$
-k_S = \frac{\pi d^2}{4\sum\frac{L_i}{E_i(Q^2-q_i^2)}}
+k_m = \frac{\pi d^2}{4\sum\frac{L_i}{E_i(Q^2-q_i^2)}}
 \tag{C.21}
 $$
 
@@ -3206,7 +3218,7 @@ The same input files were then solved on the cloud service Modal, with 8 cores p
 | Fine transverse solid, modal, three runs | 70-71 | 86-99 | 0.00005 % in frequency |
 | Axial model with real radii, contact, three steps | 377 | 409 | 0.012 MPa of 1 780 MPa |
 
-A single model was not faster in the cloud. The gain is that several models can be solved at the same time: five models, three contact and two modal, were finished in 8 minutes including the file transfer. The cost was about 0.15 US dollars from the list price. Most times were measured once, and the cloud processor can vary between runs. These times are not used in the cost comparison in Table [5.10](#tab-WC-CPU).
+A single model was not faster in the cloud. The gain is that several models can be solved at the same time: five models, three contact and two modal, were finished in 8 minutes including the file transfer. The cost was about 0.15 US dollars from the list price. Most times were measured once, and the cloud processor can vary between runs. These times are not used in the cost comparison in Table [5.13](#tab-WC-CPU).
 
 The axial model was also solved in the cloud with version 2.23. The input had the same mesh but one difference in the later load steps, so the time is not compared here. The results differed from the same input on the own computer by at most one unit in the last printed digit. The scripts are described in [engineering-tools/modal](../../../engineering-tools/modal/README.md).
 

@@ -113,9 +113,9 @@ for x, t in ((2.9, T("Transversellt", "Transverse")), (8.1, T("Axiellt", "Axial"
 box(a, 5.5, 1.95, 9.4, .66, T("Solid (referens)   |   Balk   |   CBUSH   |   Bonded (kon 13,0 mm, kon 14,9 mm, ring 7,5 mm)",
                            "Solid (reference)   |   Beam   |   CBUSH   |   Bonded (13.0 mm cone, 14.9 mm cone, 7.5 mm ring)"), BLUE)
 for x, t in ((2.0, T("Tre nät per\nhuvudmodell", "Three meshes\nper main model")), (5.5, T("Två friktionsvärden\n(0,2 och 0,1)", "Two friction values\n(0.2 and 0.1)")),
-             (9.0, T("Verklig friktionskontakt vid\nsamma axiella moment", "Real frictional contact at the\nsame axial moment"))):
-    box(a, x, .55, 2.9, .75, t, GREY)
-    arrow(a, (x, 1.62), (x, .93))
+             (9.0, T("Verklig friktionskontakt\n(axiellt, transversellt,\nandra tjocklekar)", "Real frictional contact\n(axial, transverse,\nother thicknesses)"))):
+    box(a, x, .55, 2.9, .90, t, GREY)
+    arrow(a, (x, 1.62), (x, 1.00))
 a.set(xlim=(0, 11), ylim=(0, 5.6))
 a.axis("off")
 save(fig, "research_method.png")

@@ -4,7 +4,7 @@ In [my master's thesis](#thesis), a bonded joint gave the most conservative plat
 
 For this M10 joint, a **13.0 mm bonded radius** brought plate stress within **1–6%** of a frictional contact simulation in an axial bending check. The bonded model also completed the preload and modal analysis in **94 seconds**, compared with **1,065 seconds** for the solid bolt on the same machine using eight threads.
 
-**[Read the full revised report (December 2026) →](bolted-joints/)**
+**[Read the full revised report (January 2027) →](bolted-joints/)**
 
 ## Where does the clamping force go?
 
