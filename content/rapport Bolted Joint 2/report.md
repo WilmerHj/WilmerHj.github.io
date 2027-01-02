@@ -1459,7 +1459,7 @@ The shear stiffnesses come from Timoshenko beam theory (Appendix [C.3](#sec-Timo
 | $K_4$, $K_5$ | Bending about local X and Y | 1.535·10⁶ | N mm/rad |
 | $K_6$ | Torsion about local Z | 2.168·10⁶ | N mm/rad |
 
-The torsional stiffness does not enter the results here, because the half model has no torsional modes. The settings actually found in the original Ansys files for the T43A cases were slightly different: 193 067 N/mm in shear and 365 373 N/mm axially.
+The torsional stiffness does not enter the results here, because the half model has no torsional modes. The settings actually found in the original model files for the T43A cases were slightly different: 193 067 N/mm in shear and 365 373 N/mm axially.
 
 <a id="sec-validity"></a>
 
@@ -1644,7 +1644,7 @@ $$
 \tag{4.12}
 $$
 
-Pre-processing time is not included. In the original thesis, the costs came from OptiStruct 2024.1 while the stresses came from Ansys Mechanical 2025 R2, with different meshes. Its cost and accuracy therefore did not belong to the same models.
+Pre-processing time is not included. In the original thesis, the costs and the stresses came from different solvers and meshes. Its cost and accuracy therefore did not belong to the same models.
 
 <a id="chp-results"></a>
 
@@ -2162,7 +2162,7 @@ This is also consistent with the literature. Kim *et al.* found that simplified 
 
 5. It does not claim that the pressure-cone rule is general. It worked for one joint and failed the preset limit for the other plate thicknesses tested (Section [5.3.3](#s-5-3-3)).
 
-6. It does not claim to have reproduced the original Ansys results. The model was built to be physically reasonable, not to copy them.
+6. It does not claim to have reproduced the original results. The model was built to be physically reasonable, not to copy them.
 
 <a id="s-6-3"></a>
 
@@ -2994,7 +2994,7 @@ This appendix lists the corrections. "Traced" means that the cause was found in 
 | The first mode of the bonded model was 12.5 Hz instead of about 19 Hz | Contributes to the high T43A stress | Seen in the files. The cause is not known. The ring alone gives 18.9 Hz |
 | The models were evaluated in regions with different outer radius, 12.2-18.4 mm | Extreme values are not comparable | Traced |
 | Two different solids were used: one with friction at the nut and one bonded there | The reference is not the same in all cases | Traced |
-| Stresses came from Ansys Mechanical 2025 R2 and costs from OptiStruct 2024.1, with different meshes | Efficiency ratio and Pareto front mix two sets of models. The text said that everything was solved in OptiStruct | Traced |
+| Stresses and costs came from different solvers, with different meshes | Efficiency ratio and Pareto front mix two sets of models. The thesis described only one of the solvers | Traced |
 | The mesh study covered T43A transverse only, and the bolt life did not converge | NASA and axial results were not verified | Traced |
 
 <a id="s-F-3"></a>
@@ -3021,7 +3021,7 @@ This appendix lists the corrections. "Traced" means that the cause was found in 
 | Equation 4.5 | $K_3$ given as bolt and members in series | The value used is the bolt alone |
 | Section 4.5 | "The Q factor is off by 180-200 %" | +81 % against DMP and +121 % against VDI |
 | Table 4.3 | Stiffness unit N/mm | kN/mm |
-| Section 4.3 | Rigid elements, element counts, and solver described for the OptiStruct model | The stresses came from another model. Section rewritten |
+| Section 4.3 | Rigid elements, element counts, and solver described for the model used for the costs | The stresses came from another model. Section rewritten |
 | Table 5.3 and 5.4 | Captions for axial and transverse loading swapped | Tables replaced |
 | Section 5.2 | $1.97\cdot10^6$ s called about 2 weeks | It is 23 days |
 | Section 1.4 | Multi-axial estimate based on peak values from the bonded and CBUSH models | Redone with the solid's P95 |
