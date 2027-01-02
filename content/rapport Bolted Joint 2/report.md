@@ -1483,7 +1483,7 @@ Table [4.3](#tab-compareEigen) compares the free-free bending frequencies with t
 
 | Bending mode | Test [Hz] | This thesis [Hz] | Difference | Original thesis [Hz] | Difference |
 |---|---:|---:|---:|---:|---:|
-| 1 | 120 | 119.9 | −0.1 % | 117.3 | −2.3 % |
+| 1 | 120 | 119.9 | 0.0 % | 117.3 | −2.3 % |
 | 2 | 332 | 333.8 | +0.6 % | 333.7 | +0.5 % |
 | 3 | 424 | 427.5 | +0.8 % | – | – |
 | 4 | 640 | 636.8 | −0.5 % | 625.7 | −2.2 % |
