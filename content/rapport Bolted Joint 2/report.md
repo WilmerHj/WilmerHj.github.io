@@ -20,7 +20,7 @@ Based on the master's thesis by Wilmer Hjulström, Blekinge Institute of Technol
 
 **Methods.** The study combines a literature review with a comparative computational experiment. Four representations of a single M10 joint (bonded surface, beam, CBUSH spring, and a threadless solid reference) were analyzed in CalculiX with a linear vibration analysis around the preloaded contact state, two vibration profiles (NASA-STD-7001B and MIL-STD-810G T43A), and two loading directions. All models used the same solver, plate mesh, preload, and evaluation region. The main measure was the volume-weighted 95th percentile of the RMS von Mises stress in the clamped members. The reference was itself tested against a solution with real frictional contact, for axial loading and, for one mode, for transverse loading.
 
-**Results.** The bonded model gave plate stresses 5-11 % above the solid when the plates were bonded over the pressure cone from the bolt head, at about one eleventh of the solver time. The same method bonded only in a narrow ring, as in the original thesis, gave 49-99 % too high stress. The beam and CBUSH models were 1-8 % above the solid but saved only 22 % of the time. Lowering the friction coefficient from 0.2 to 0.1 changed the solid's stress by 5-12 %, as much as the choice between these models. Against real contact, the solid with frozen contact underestimated the plate stress by 6-21 % for axial loading and by 11-13 % for the transverse mode on the fine mesh. The under-head fillet stress from vibration converged only when real contact was kept during the vibration load. Applying the preload in ten increments instead of one changed the real-contact plate and fillet stresses by at most 0.2 % on the coarse mesh, but the stress at the washer inner edge by 13 %.
+**Results.** The bonded model gave plate stresses 5-11 % above the solid when the plates were bonded over the pressure cone from the bolt head, at about one eleventh of the solver time. The same method bonded only in a narrow ring, as in the original thesis, gave 49-99 % too high stress. The beam and CBUSH models were 1-8 % above the solid. The beam saved 22 % of the solver time. Its time also served as the estimate for CBUSH. Lowering the friction coefficient from 0.2 to 0.1 changed the solid's stress by 5-12 %, as much as the choice between these models. Against real contact, the solid with frozen contact underestimated the plate stress by 6-21 % for axial loading and by 11-13 % for the transverse mode on the fine mesh. The axial comparison also varied the edge radii, so it cannot isolate the effect of freezing contact. The under-head fillet stress from vibration converged only when real contact was kept during the vibration load. Applying the preload in ten increments instead of one changed the real-contact plate and fillet stresses by at most 0.2 % on the coarse mesh, but the stress at the washer inner edge by 13 %.
 
 **Conclusions.** For the clamped members, the size of the bonded area matters more than the type of bolt element. A bonded model with a head-side pressure cone is recommended for plate stress and relative life in joints like the one studied. The cone rule did not meet a preset ±10 % limit for any of the other plate thicknesses tested, so it should not be carried over to them. Beam or CBUSH models are recommended when bolt forces are needed, and a solid with real contact when the fillet stress is needed. Simplified models are not always conservative. The calculated lives are only suitable for comparing models, since no fatigue test is available.
 
@@ -36,7 +36,7 @@ Based on the master's thesis by Wilmer Hjulström, Blekinge Institute of Technol
 
 **Metod.** En litteraturstudie kombineras med ett jämförande beräkningsexperiment. Fyra modeller av ett M10-förband (bunden yta, balk, CBUSH-fjäder och en gängfri solid som referens) beräknades i CalculiX med linjäriserad vibrationsanalys kring det förspända läget, för två vibrationsprofiler och två lastriktningar. Alla modeller hade samma lösare, plåtnät, förspänning och utvärderingsområde. Huvudmåttet var den volymviktade 95-percentilen av RMS-värdet av von Mises-spänningen i plåtarna. Referensen prövades i sin tur mot en lösning med verklig friktionskontakt, för axiell last och, för en mod, för transversell last.
 
-**Resultat.** Den bundna modellen gav 5-11 % högre plåtspänning än soliden när plåtarna bands inom tryckkonen från skruvskallen, på ungefär en elftedel av tiden. Samma metod med en smal bunden ring, som i originalet, gav 49-99 % för hög spänning. Balk och CBUSH låg 1-8 % över soliden men sparade bara 22 % av tiden. När friktionstalet sänktes från 0,2 till 0,1 ändrades solidens spänning 5-12 %, lika mycket som valet mellan dessa modeller. Jämfört med verklig kontakt gav soliden med låst kontakt 6-21 % för låg plåtspänning vid axiell last och 11-13 % för låg för den transversella moden på det fina nätet. Vibrationsspänningen i radien under skallen konvergerade bara när verklig kontakt behölls under vibrationslasten. När förspänningen lades på i tio inkrement i stället för ett ändrades plåtarnas och radiens spänning med verklig kontakt högst 0,2 % på det grova nätet, men spänningen vid brickans innerkant 13 %.
+**Resultat.** Den bundna modellen gav 5-11 % högre plåtspänning än soliden när plåtarna bands inom tryckkonen från skruvskallen, på ungefär en elftedel av tiden. Samma metod med en smal bunden ring, som i originalet, gav 49-99 % för hög spänning. Balk och CBUSH låg 1-8 % över soliden. Balken sparade 22 % av lösartiden. Balkens tid användes också som uppskattning för CBUSH. När friktionstalet sänktes från 0,2 till 0,1 ändrades solidens spänning 5-12 %, lika mycket som valet mellan dessa modeller. Jämfört med verklig kontakt gav soliden med låst kontakt 6-21 % för låg plåtspänning vid axiell last och 11-13 % för låg för den transversella moden på det fina nätet. I den axiella jämförelsen skilde sig även kantradierna, så effekten av att låsa kontakten kan inte isoleras. Vibrationsspänningen i radien under skallen konvergerade bara när verklig kontakt behölls under vibrationslasten. När förspänningen lades på i tio inkrement i stället för ett ändrades plåtarnas och radiens spänning med verklig kontakt högst 0,2 % på det grova nätet, men spänningen vid brickans innerkant 13 %.
 
 **Slutsatser.** För plåtarna betyder den bundna ytans storlek mer än typen av skruvelement. En bunden modell med tryckkon från skallen rekommenderas för plåtspänning och relativ livslängd i förband som liknar det studerade. Konregeln klarade inte en i förväg bestämd gräns på ±10 % för någon av de andra plåttjocklekar som provades och ska därför inte flyttas över till dem. Balk eller CBUSH rekommenderas när skruvkrafter behövs, och en solid med verklig kontakt när spänningen i radien behövs. Förenklade modeller är inte alltid konservativa. De beräknade livslängderna kan bara användas för att jämföra modeller, eftersom inget utmattningsprov finns.
 
@@ -1518,7 +1518,7 @@ which agrees with 58 mm² in SS-EN ISO 898-1 \[[44](#ref-44)\].
 
 **Under-head fillet.** With $k_t = 2.3$ from Section [2.5](#sec-SCF), the hand estimate of the linear-elastic peak from the preload is $2.3\cdot 486 = 1118$ MPa. The model with a 1.0 mm fillet gives 1393 MPa, 25 % above the hand estimate and 36 % above the 1022.5 MPa of the original thesis. The value is stable in the mesh study (Appendix [A](#app-MeshConvergence)). Shigley gives no fillet radius for the factor 2.3, so the hand estimate is only a rough check. The reason for the difference from the original has not been established.
 
-All three values exceed the yield strength of 940 MPa. The bolt yields locally at the fillet, so the linear-elastic peak is not a real stress.
+All three values exceed the yield strength of 940 MPa. These linear-elastic peaks suggest possible local yielding at the fillet. The model cannot predict plastic strain or the resulting stress redistribution.
 
 **Thread root.** The corresponding elastic estimate for cut threads is $3.8\cdot 658 = 2500$ MPa. This is also not a real stress. The thread is not part of the model and is checked with VDI 2230 instead (Section [5.1.2](#sec-boltRegions)).
 
@@ -1857,7 +1857,7 @@ Two limitations apply to Table [5.6](#tab-contact). It covers axial vibration on
 | Bonded 14.9 mm cone / real (fine) | 0.84 | 0.84 | 0.85 |
 | Bonded 7.5 mm ring / real (fine) | 2.25 | 2.01 | 1.73 |
 
-The order is the same as for axial vibration: the 13.0 mm cone is closest to real contact. From the medium to the fine mesh the real-contact result changes by -1.4, -3.2, and -5.5 %, so it misses the 5 % target within 18 mm, and it does not change monotonically. The underestimate from freezing the contact shrinks with refinement and has not converged. The check covers one mode, one load cycle, and no base acceleration. At the lower T43A level the frozen-to-real ratio on the coarse mesh was the same.
+The main result is the same as for axial vibration: the 13.0 mm cone is closest to real contact. The frozen solid and the 14.9 mm cone swap places on the fine mesh. From the medium to the fine mesh the real-contact result changes by -1.4, -3.2, and -5.5 %, so it misses the 5 % target within 18 mm, and it does not change monotonically. The underestimate from freezing the contact shrinks with refinement and has not converged. The check covers one mode, one load cycle, and no base acceleration. At the lower T43A level the frozen-to-real ratio on the coarse mesh was the same.
 
 **Sensitivity to the bonded radius.** On the fine mesh, a ring boundary was placed at the requested radius, and five radii were compared with real contact.
 
@@ -1987,7 +1987,7 @@ The index therefore does not settle which of the reasonable models is best. The 
 
 The CBUSH model uses the same preload solution as the beam and differs from it only in the stiffness values. The narrow ring has the same solver time as the 13.0 mm cone. Neither was timed separately in this comparison.
 
-The contact iterations in the preload step dominate the cost. The beam and CBUSH models still have friction contact between the plates, washer, and nut, and save only 22 % of the time. The bonded models are linear and take about 9 % of the solid's time.
+The contact iterations in the preload step dominate the cost. The beam and CBUSH models still have friction contact between the plates, washer, and nut, and the measured saving for the beam was only 22 %. The same saving is assumed for CBUSH. The bonded models are linear and take about 9 % of the solid's time.
 
 These times are for CalculiX 2.23 with the SPOOLES equation solver. With CalculiX 2.24 and PARDISO, the preload step was 3-5 times faster on the same computer with 8 threads (Appendix [G](#app-solver)). The times in Table [5.10](#tab-WC-CPU) were not measured again, so the relative costs may change with the solver.
 
@@ -2156,7 +2156,7 @@ This is also consistent with the literature. Kim *et al.* found that simplified 
 
 2. It does not claim experimental validation of stress or fatigue life. Only the natural frequencies are supported by a test.
 
-3. It does not claim that the lives can be used for design. They depend on an assumed SN-curve, assumed damping, and, in the bolt, on an unknown mean stress after yielding.
+3. It does not claim that the lives can be used for design. They depend on an assumed SN-curve, assumed damping, and, in the bolt, on an uncertain mean stress at the fillet because local yielding is possible.
 
 4. It does not claim validity for the full transverse random response with real contact, or validity for multi-axial excitation, multi-bolt joints, or joints that slip or separate.
 
@@ -2289,7 +2289,7 @@ The main findings are:
 
 4. Simplified models are not always conservative. The sign of the deviation depends on the bonded area.
 
-5. The solid with frozen contact underestimates the plate stress compared with real contact: by 6-21 % for axial vibration, and by 11-13 % for the dominant transverse mode on the fine mesh. The transverse value has not converged.
+5. The solid with frozen contact underestimates the plate stress compared with real contact: by 6-21 % for axial vibration, and by 11-13 % for the dominant transverse mode on the fine mesh. The axial models also differ in edge radii. The transverse value has not converged.
 
 6. The uncertainty in friction is as large as the difference between the reasonable models.
 
